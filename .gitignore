@@ -51,3 +51,7 @@ Thumbs.db
 !.env.example
 .env.*
 .neon
+
+# archive files
+/nycsub_archive_files
+/nycsub_archive_files/**
