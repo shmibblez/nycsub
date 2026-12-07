@@ -1,6 +1,6 @@
 # Nycsub
 
-This project 
+Metrics for nyc subway
 
 <details>
 
