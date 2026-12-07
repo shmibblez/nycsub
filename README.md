@@ -28,21 +28,55 @@
 1. data downloaded locally
 2. tally 
 
+## key indicators
+### metric selection reasoning
+- per stop metrics ignored - number of stops is overwhelming
+- hourly data per line is stored since it is easily viewable and significant
+- data can be collected long term for key stops/hubs and organized per line in ui
+### timepoints
+- per stop (stored for 3 days)
+- per hour
+- per month
+- per year
+### data points
+- line name
+- stop name
+- hour of day
+### potential indicators
+- headway per hour per stop
+  - weekly roundup
+  - monthly roundup
+  - quarterly roundup
+- lateness per hour per stop
+  - weekly roundup
+  - monthly roundup
+  - quarterly roundup
 ## stored metrics
-
 - headway (time between trains)
     - good for determining bunching
     - calculation:
-        - each train gets the same amount of data points
-        - calculate once based on `start_time`
-        - calculate for each entry after that
-        - 
-- 
+      - arrival_time of first train - arrival_time of train after
+      - arrival_time is time train arrives at stop
+- lateness (how late a line is at each stop)
+## potential stored metrics
+- general metrics for key stops per stop per hour can be stored long-term
+- effective operating speed / slow zones (worse 3 per line per stop per hour)
+  - requires determining distance between stops
+  - calculation: (arrival_time at next stop - departure_time prev stop) / distance
+- dwell time (worse 3 per line per stop per hour)
+  - how long a train sits at a stop
+  - may reflect size of the crowd, if longer probably means more people there
+  - calculation: departure_time - arrival_time
+- cancelled lines
+  - there are some metrics that can be used to determine if a line was cancelled
+    - determination methods:
+      - last stop registered for line is not last stop
+      - ??? (there are more)
 ## db schema
 ### fun facts
 - possible line names 
     - [based on MTA Text Maps for Subway Lines website](https://www.mta.info/maps/subway-line-maps)
-    - also statend island railway
+    - also staten island railway
     - this means 25 possible line names, each one split based on direction indicator
         - 1 train
         - 2 train
@@ -78,8 +112,8 @@ CREATE TYPE day_type AS ENUM ('weekday', 'saturday', 'sunday') -- 3 types of day
 ### stops table
 - stops table has one entry per line per stop
 - updated every 5 minutes based on latest data
-    - some entries will be based on marked_past (best indicator, most precise time stop completed)
-    - some entries will be based on stop estimates
+    - some entries will be based on actual arrival + departure times
+    - some entries will be based on estimated arrival + departure times
 - entries with stop estimates are updated following day with mta's csv file for day, marked_past will be accurate then, entries with marked_past already filled skipped
 
 #### schema
@@ -90,10 +124,13 @@ CREATE TABLE IF NOT EXISTS stops (
     service_date            DATE NOT NULL,
     trip_id                 TEXT NOT NULL, -- gtfs realtime feed id
     route_id                TEXT NOT NULL,
-    direction_id            SMALLINT NOT NULL CHECK (direction_id IN (0,1)),
-    start_time              TIMESTAMPTZ NOT NULL,
     vehicle_id              TEXT NOT NULL,
-    marked_past             TIMESTAMPTZ, -- can be null if based on estimate
+    direction_id            SMALLINT NOT NULL CHECK (direction_id IN (0,1)),
+    departure_time          TIMESTAMPTZ NOT NULL,
+    arrival_time            TIMESTAMPTZ NOT NULL, -- time train arrived at stop
+    departure_time          TIMESTAMPTZ NOT NULL, -- time train left stop
+    dwell_time_sec          SMALLINT NOT NULL, -- (departure_time - arrival_time) in seconds
+    is_estimate             BOOLEAN, -- wether based on estimated data, flag for updating at end of day
     num_schedule_changes    SMALLINT NOT NULL,
     PRIMARY KEY (trip_uid, stop_id)
 );
