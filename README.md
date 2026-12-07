@@ -1,6 +1,9 @@
 # Nycsub
 
-## datasets
+<details>
+
+<summary><h2>datasets</h2></summary>
+
 ### [Subway Data NYC](https://subwaydata.nyc/)
 #### provided data:
 - trips.csv files:
@@ -23,6 +26,8 @@
     - `departure_time`: Departure time from the stop. Empty at the last stop.
     - `last_observed`: 	Last time the stop appeared in the feed for this trip.
     - `marked_past`: Time the stop disappeared from the feed, i.e. the train passed it: the first feed update after last_observed that didn't include the stop. This is usually a few seconds after last_observed.
+
+</details>
 
 ## data processing phases
 1. data downloaded locally
