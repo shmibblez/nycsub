@@ -81,8 +81,8 @@ Metrics for nyc subway
     - determination methods:
       - last stop registered for line is not last stop
       - ??? (there are more)
-## db schema
-### fun facts
+# db schema
+## fun facts
 - possible line names 
     - [based on MTA Text Maps for Subway Lines website](https://www.mta.info/maps/subway-line-maps)
     - also staten island railway
@@ -113,19 +113,19 @@ Metrics for nyc subway
         - W train
         - Z train
         - SI (staten island railway)
-### enums
+## enums
 ```sql
 CREATE TYPE day_type AS ENUM ('weekday', 'saturday', 'sunday') -- 3 types of days MTA uses
 ```
 
-### stops table
+## stops table
 - stops table has one entry per line per stop
 - updated every 5 minutes based on latest data
     - some entries will be based on actual arrival + departure times
     - some entries will be based on estimated arrival + departure times
 - entries with stop estimates are updated following day with mta's csv file for day, marked_past will be accurate then, entries with marked_past already filled skipped
 
-#### schema
+### schema
 ```sql
 CREATE TABLE IF NOT EXISTS stops (
     trip_uid                TEXT NOT NULL,
@@ -144,14 +144,15 @@ CREATE TABLE IF NOT EXISTS stops (
     PRIMARY KEY (trip_uid, stop_id)
 );
 ```
-#### inserts
+### inserts
 - on each insert copy data from live feed
 - determine if line was cancelled or added in due to high demand / backups
     - there are multiple signs
     - 
 
-### hourly
+## hourly
 - contains per-hour data for each line
+### schema
 ```sql
 - hourly rows (capped at 5 years of historical data)
     - delay_sec `int` - delay in seconds
@@ -164,6 +165,8 @@ CREATE TABLE IF NOT EXISTS stops (
     - median_delay_sec
     - p90_delay_sec
 ```
+### inserts
+_left off here_
 
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.10.
