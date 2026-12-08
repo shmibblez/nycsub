@@ -7,7 +7,7 @@
     "dev": "wrangler dev --test-scheduled",
     "start": "wrangler dev --test-scheduled",
     "cf-typegen": "wrangler types",
-    "proto-gen": "npx protoc --ts_proto_out=./src/generated/proto --ts_proto_opt=esModuleInterop=true,env=browser,forceLong=number,useOptionals=true,outputEncodeMethods=false,outputJsonMethods=false,outputClientImpl=false,outputServerImpl=false,outputClientConnect=false,outputServerConnect=false --proto_path=./proto ./proto/gtfs-realtime.proto ./proto/gtfs-realtime-NYCT.proto"
+    "proto-gen": "npx protoc --ts_proto_out=./src/generated/proto --ts_proto_opt=esModuleInterop=true,unknownFields=true,env=browser,forceLong=number,outputEncodeMethods=true,outputJsonMethods=false,outputClientImpl=false,outputServerImpl=false,outputClientConnect=false,outputServerConnect=false --proto_path=./proto ./proto/gtfs-realtime.proto ./proto/gtfs-realtime-NYCT.proto"
   },
   "devDependencies": {
     "@protobuf-ts/protoc": "^2.11.1",

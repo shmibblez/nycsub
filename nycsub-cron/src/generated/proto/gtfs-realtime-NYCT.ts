@@ -5,7 +5,8 @@
 // source: gtfs-realtime-NYCT.proto
 
 /* eslint-disable */
-import type { TimeRange } from "./gtfs-realtime";
+import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
+import { TimeRange } from "./gtfs-realtime";
 
 export const protobufPackage = "transit_realtime";
 
@@ -21,6 +22,7 @@ export interface TripReplacementPeriod {
    * all routes of the A division
    */
   replacementPeriod?: TimeRange | undefined;
+  _unknownFields?: { [key: number]: Uint8Array[] } | undefined;
 }
 
 /** NYCT Subway extensions for the feed header */
@@ -41,6 +43,7 @@ export interface NyctFeedHeader {
    * scheduled trips within the replacement period.
    */
   tripReplacementPeriod: TripReplacementPeriod[];
+  _unknownFields?: { [key: number]: Uint8Array[] } | undefined;
 }
 
 /** NYCT Subway extensions for the trip descriptor */
@@ -99,6 +102,7 @@ export interface NyctTripDescriptor {
    * EAST and WEST are not used currently.
    */
   direction?: NyctTripDescriptor_Direction | undefined;
+  _unknownFields?: { [key: number]: Uint8Array[] } | undefined;
 }
 
 /** The direction the train is moving. */
@@ -148,4 +152,374 @@ export interface NyctStopTimeUpdate {
    * train from all schedule stations.
    */
   actualTrack?: string | undefined;
+  _unknownFields?: { [key: number]: Uint8Array[] } | undefined;
+}
+
+function createBaseTripReplacementPeriod(): TripReplacementPeriod {
+  return { routeId: "", replacementPeriod: undefined, _unknownFields: {} };
+}
+
+export const TripReplacementPeriod: MessageFns<TripReplacementPeriod> = {
+  encode(message: TripReplacementPeriod, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.routeId !== undefined && message.routeId !== "") {
+      writer.uint32(10).string(message.routeId);
+    }
+    if (message.replacementPeriod !== undefined) {
+      TimeRange.encode(message.replacementPeriod, writer.uint32(18).fork()).join();
+    }
+    if (message._unknownFields !== undefined) {
+      for (const [key, values] of globalThis.Object.entries(message._unknownFields)) {
+        const tag = parseInt(key, 10);
+        for (const value of values) {
+          writer.uint32(tag).raw(value);
+        }
+      }
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): TripReplacementPeriod {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseTripReplacementPeriod();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.routeId = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.replacementPeriod = TimeRange.decode(reader, reader.uint32());
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        const buf = reader.skip(tag & 7);
+
+        const list = message._unknownFields![tag];
+
+        if (list === undefined) {
+          message._unknownFields![tag] = [buf];
+        } else {
+          list.push(buf);
+        }
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  create<I extends Exact<DeepPartial<TripReplacementPeriod>, I>>(base?: I): TripReplacementPeriod {
+    return TripReplacementPeriod.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<TripReplacementPeriod>, I>>(object: I): TripReplacementPeriod {
+    const message = createBaseTripReplacementPeriod();
+    message.routeId = object.routeId ?? "";
+    message.replacementPeriod = (object.replacementPeriod !== undefined && object.replacementPeriod !== null)
+      ? TimeRange.fromPartial(object.replacementPeriod)
+      : undefined;
+    return message;
+  },
+};
+
+function createBaseNyctFeedHeader(): NyctFeedHeader {
+  return { nyctSubwayVersion: "", tripReplacementPeriod: [], _unknownFields: {} };
+}
+
+export const NyctFeedHeader: MessageFns<NyctFeedHeader> = {
+  encode(message: NyctFeedHeader, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.nyctSubwayVersion !== undefined) {
+      writer.uint32(10).string(message.nyctSubwayVersion);
+    }
+    for (const v of message.tripReplacementPeriod) {
+      TripReplacementPeriod.encode(v!, writer.uint32(18).fork()).join();
+    }
+    if (message._unknownFields !== undefined) {
+      for (const [key, values] of globalThis.Object.entries(message._unknownFields)) {
+        const tag = parseInt(key, 10);
+        for (const value of values) {
+          writer.uint32(tag).raw(value);
+        }
+      }
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): NyctFeedHeader {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseNyctFeedHeader();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.nyctSubwayVersion = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.tripReplacementPeriod.push(TripReplacementPeriod.decode(reader, reader.uint32()));
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        const buf = reader.skip(tag & 7);
+
+        const list = message._unknownFields![tag];
+
+        if (list === undefined) {
+          message._unknownFields![tag] = [buf];
+        } else {
+          list.push(buf);
+        }
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  create<I extends Exact<DeepPartial<NyctFeedHeader>, I>>(base?: I): NyctFeedHeader {
+    return NyctFeedHeader.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<NyctFeedHeader>, I>>(object: I): NyctFeedHeader {
+    const message = createBaseNyctFeedHeader();
+    message.nyctSubwayVersion = object.nyctSubwayVersion ?? "";
+    message.tripReplacementPeriod = object.tripReplacementPeriod?.map((e) => TripReplacementPeriod.fromPartial(e)) ||
+      [];
+    return message;
+  },
+};
+
+function createBaseNyctTripDescriptor(): NyctTripDescriptor {
+  return { trainId: "", isAssigned: false, direction: 1, _unknownFields: {} };
+}
+
+export const NyctTripDescriptor: MessageFns<NyctTripDescriptor> = {
+  encode(message: NyctTripDescriptor, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.trainId !== undefined && message.trainId !== "") {
+      writer.uint32(10).string(message.trainId);
+    }
+    if (message.isAssigned !== undefined && message.isAssigned !== false) {
+      writer.uint32(16).bool(message.isAssigned);
+    }
+    if (message.direction !== undefined && message.direction !== 1) {
+      writer.uint32(24).int32(message.direction);
+    }
+    if (message._unknownFields !== undefined) {
+      for (const [key, values] of globalThis.Object.entries(message._unknownFields)) {
+        const tag = parseInt(key, 10);
+        for (const value of values) {
+          writer.uint32(tag).raw(value);
+        }
+      }
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): NyctTripDescriptor {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseNyctTripDescriptor();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.trainId = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 16) {
+              break;
+            }
+
+            message.isAssigned = reader.bool();
+            continue;
+          }
+          case 3: {
+            if (tag !== 24) {
+              break;
+            }
+
+            message.direction = reader.int32() as any;
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        const buf = reader.skip(tag & 7);
+
+        const list = message._unknownFields![tag];
+
+        if (list === undefined) {
+          message._unknownFields![tag] = [buf];
+        } else {
+          list.push(buf);
+        }
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  create<I extends Exact<DeepPartial<NyctTripDescriptor>, I>>(base?: I): NyctTripDescriptor {
+    return NyctTripDescriptor.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<NyctTripDescriptor>, I>>(object: I): NyctTripDescriptor {
+    const message = createBaseNyctTripDescriptor();
+    message.trainId = object.trainId ?? "";
+    message.isAssigned = object.isAssigned ?? false;
+    message.direction = object.direction ?? 1;
+    return message;
+  },
+};
+
+function createBaseNyctStopTimeUpdate(): NyctStopTimeUpdate {
+  return { scheduledTrack: "", actualTrack: "", _unknownFields: {} };
+}
+
+export const NyctStopTimeUpdate: MessageFns<NyctStopTimeUpdate> = {
+  encode(message: NyctStopTimeUpdate, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.scheduledTrack !== undefined && message.scheduledTrack !== "") {
+      writer.uint32(10).string(message.scheduledTrack);
+    }
+    if (message.actualTrack !== undefined && message.actualTrack !== "") {
+      writer.uint32(18).string(message.actualTrack);
+    }
+    if (message._unknownFields !== undefined) {
+      for (const [key, values] of globalThis.Object.entries(message._unknownFields)) {
+        const tag = parseInt(key, 10);
+        for (const value of values) {
+          writer.uint32(tag).raw(value);
+        }
+      }
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): NyctStopTimeUpdate {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseNyctStopTimeUpdate();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.scheduledTrack = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.actualTrack = reader.string();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        const buf = reader.skip(tag & 7);
+
+        const list = message._unknownFields![tag];
+
+        if (list === undefined) {
+          message._unknownFields![tag] = [buf];
+        } else {
+          list.push(buf);
+        }
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  create<I extends Exact<DeepPartial<NyctStopTimeUpdate>, I>>(base?: I): NyctStopTimeUpdate {
+    return NyctStopTimeUpdate.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<NyctStopTimeUpdate>, I>>(object: I): NyctStopTimeUpdate {
+    const message = createBaseNyctStopTimeUpdate();
+    message.scheduledTrack = object.scheduledTrack ?? "";
+    message.actualTrack = object.actualTrack ?? "";
+    return message;
+  },
+};
+
+type Builtin = Date | Function | Uint8Array | string | number | boolean | undefined;
+
+export type DeepPartial<T> = T extends Builtin ? T
+  : T extends globalThis.Array<infer U> ? globalThis.Array<DeepPartial<U>>
+  : T extends ReadonlyArray<infer U> ? ReadonlyArray<DeepPartial<U>>
+  : T extends {} ? { [K in keyof T]?: DeepPartial<T[K]> }
+  : Partial<T>;
+
+type KeysOfUnion<T> = T extends T ? keyof T : never;
+export type Exact<P, I> = P extends Builtin ? P
+  :
+    & P
+    & { [K in keyof P as Extract<K, keyof I>]: Exact<P[K], I[K & keyof I]> }
+    & { [K in Exclude<keyof I, KeysOfUnion<P>>]: never };
+
+export interface MessageFns<T> {
+  encode(message: T, writer?: BinaryWriter): BinaryWriter;
+  decode(input: BinaryReader | Uint8Array, length?: number): T;
+  create<I extends Exact<DeepPartial<T>, I>>(base?: I): T;
+  fromPartial<I extends Exact<DeepPartial<T>, I>>(object: I): T;
 }

@@ -5,6 +5,7 @@
 // source: gtfs-realtime.proto
 
 /* eslint-disable */
+import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
 
 export const protobufPackage = "transit_realtime";
 
@@ -23,11 +24,12 @@ export const protobufFileName = "gtfs-realtime.proto";
  */
 export interface FeedMessage {
   /** Metadata about this feed and feed message. */
-  header?:
+  header:
     | FeedHeader
     | undefined;
   /** Contents of the feed. */
   entity: FeedEntity[];
+  _unknownFields?: { [key: number]: Uint8Array[] } | undefined;
 }
 
 /** Metadata about a feed, included in feed messages. */
@@ -54,6 +56,7 @@ export interface FeedHeader {
    * currently active or when a new one is available to download.
    */
   feedVersion?: string | undefined;
+  _unknownFields?: { [key: number]: Uint8Array[] } | undefined;
 }
 
 /**
@@ -102,6 +105,7 @@ export interface FeedEntity {
   shape?: Shape | undefined;
   stop?: Stop | undefined;
   tripModifications?: TripModifications | undefined;
+  _unknownFields?: { [key: number]: Uint8Array[] } | undefined;
 }
 
 /**
@@ -139,7 +143,7 @@ export interface TripUpdate {
    * If there is none, that means there is no prediction information available.
    * It does *not* mean that the trip is progressing according to schedule.
    */
-  trip?:
+  trip:
     | TripDescriptor
     | undefined;
   /** Additional information on the vehicle that is serving this trip. */
@@ -199,6 +203,7 @@ export interface TripUpdate {
    */
   delay?: number | undefined;
   tripProperties?: TripUpdate_TripProperties | undefined;
+  _unknownFields?: { [key: number]: Uint8Array[] } | undefined;
 }
 
 /**
@@ -252,6 +257,7 @@ export interface TripUpdate_StopTimeEvent {
    * NOTE: This field is still experimental, and subject to change. It may be formally adopted in the future.
    */
   scheduledTime?: number | undefined;
+  _unknownFields?: { [key: number]: Uint8Array[] } | undefined;
 }
 
 /**
@@ -285,6 +291,7 @@ export interface TripUpdate_StopTimeUpdate {
    * NOTE: This field is still experimental, and subject to change. It may be formally adopted in the future.
    */
   stopTimeProperties?: TripUpdate_StopTimeUpdate_StopTimeProperties | undefined;
+  _unknownFields?: { [key: number]: Uint8Array[] } | undefined;
 }
 
 /** The relation between the StopTimeEvents and the static schedule. */
@@ -366,6 +373,7 @@ export interface TripUpdate_StopTimeUpdate_StopTimeProperties {
    * NOTE: This field is still experimental, and subject to change. It may be formally adopted in the future.
    */
   dropOffType?: TripUpdate_StopTimeUpdate_StopTimeProperties_DropOffPickupType | undefined;
+  _unknownFields?: { [key: number]: Uint8Array[] } | undefined;
 }
 
 export enum TripUpdate_StopTimeUpdate_StopTimeProperties_DropOffPickupType {
@@ -446,6 +454,7 @@ export interface TripUpdate_TripProperties {
    * NOTE: This field is still experimental, and subject to change. It may be formally adopted in the future.
    */
   tripShortName?: string | undefined;
+  _unknownFields?: { [key: number]: Uint8Array[] } | undefined;
 }
 
 /** Realtime positioning information for a given vehicle. */
@@ -530,6 +539,7 @@ export interface VehiclePosition {
    * This message/field is still experimental, and subject to change. It may be formally adopted in the future.
    */
   multiCarriageDetails: VehiclePosition_CarriageDetails[];
+  _unknownFields?: { [key: number]: Uint8Array[] } | undefined;
 }
 
 export enum VehiclePosition_VehicleStopStatus {
@@ -657,6 +667,7 @@ export interface VehiclePosition_CarriageDetails {
    * This message/field is still experimental, and subject to change. It may be formally adopted in the future.
    */
   carriageSequence?: number | undefined;
+  _unknownFields?: { [key: number]: Uint8Array[] } | undefined;
 }
 
 /** An alert, indicating some sort of incident in the public transit network. */
@@ -724,6 +735,7 @@ export interface Alert {
    * NOTE: This field is still experimental, and subject to change. It may be formally adopted in the future.
    */
   effectDetail?: TranslatedString | undefined;
+  _unknownFields?: { [key: number]: Uint8Array[] } | undefined;
 }
 
 /** Cause of this alert. If cause_detail is included, then Cause must also be included. */
@@ -797,6 +809,7 @@ export interface TimeRange {
    * If missing, the interval ends at plus infinity.
    */
   end?: number | undefined;
+  _unknownFields?: { [key: number]: Uint8Array[] } | undefined;
 }
 
 /** A position. */
@@ -821,6 +834,7 @@ export interface Position {
     | undefined;
   /** Momentary speed measured by the vehicle, in meters per second. */
   speed?: number | undefined;
+  _unknownFields?: { [key: number]: Uint8Array[] } | undefined;
 }
 
 /**
@@ -898,6 +912,7 @@ export interface TripDescriptor {
    * If this field is provided, the `trip_id`, `route_id`, `direction_id`, `start_time`, `start_date` fields of the `TripDescriptor` MUST be left empty, to avoid confusion by consumers that aren't looking for the `ModifiedTripSelector` value.
    */
   modifiedTrip?: TripDescriptor_ModifiedTripSelector | undefined;
+  _unknownFields?: { [key: number]: Uint8Array[] } | undefined;
 }
 
 /**
@@ -986,6 +1001,7 @@ export interface TripDescriptor_ModifiedTripSelector {
     | undefined;
   /** The start date of this trip instance in YYYYMMDD format, applied to the modified trip. Same definition as start_date in TripDescriptor. */
   startDate?: string | undefined;
+  _unknownFields?: { [key: number]: Uint8Array[] } | undefined;
 }
 
 /** Identification information for the vehicle performing the trip. */
@@ -1008,6 +1024,7 @@ export interface VehicleDescriptor {
   /** The license plate of the vehicle. */
   licensePlate?: string | undefined;
   wheelchairAccessible?: VehicleDescriptor_WheelchairAccessible | undefined;
+  _unknownFields?: { [key: number]: Uint8Array[] } | undefined;
 }
 
 export enum VehicleDescriptor_WheelchairAccessible {
@@ -1058,6 +1075,7 @@ export interface EntitySelector {
    * route_id must also be provided.
    */
   directionId?: number | undefined;
+  _unknownFields?: { [key: number]: Uint8Array[] } | undefined;
 }
 
 /**
@@ -1075,6 +1093,7 @@ export interface EntitySelector {
 export interface TranslatedString {
   /** At least one translation must be provided. */
   translation: TranslatedString_Translation[];
+  _unknownFields?: { [key: number]: Uint8Array[] } | undefined;
 }
 
 export interface TranslatedString_Translation {
@@ -1086,11 +1105,13 @@ export interface TranslatedString_Translation {
    * allowed to have an unspecified language tag.
    */
   language?: string | undefined;
+  _unknownFields?: { [key: number]: Uint8Array[] } | undefined;
 }
 
 export interface TranslatedImage {
   /** At least one localized image must be provided. */
   localizedImage: TranslatedImage_LocalizedImage[];
+  _unknownFields?: { [key: number]: Uint8Array[] } | undefined;
 }
 
 export interface TranslatedImage_LocalizedImage {
@@ -1112,6 +1133,7 @@ export interface TranslatedImage_LocalizedImage {
    * allowed to have an unspecified language tag.
    */
   language?: string | undefined;
+  _unknownFields?: { [key: number]: Uint8Array[] } | undefined;
 }
 
 /**
@@ -1140,6 +1162,7 @@ export interface Shape {
    * NOTE: This field is still experimental, and subject to change. It may be formally adopted in the future.
    */
   encodedPolyline?: string | undefined;
+  _unknownFields?: { [key: number]: Uint8Array[] } | undefined;
 }
 
 /**
@@ -1161,6 +1184,7 @@ export interface Stop {
   wheelchairBoarding?: Stop_WheelchairBoarding | undefined;
   levelId?: string | undefined;
   platformCode?: TranslatedString | undefined;
+  _unknownFields?: { [key: number]: Uint8Array[] } | undefined;
 }
 
 export enum Stop_WheelchairBoarding {
@@ -1186,6 +1210,7 @@ export interface TripModifications {
   serviceDates: string[];
   /** A list of modifications to apply to the affected trips. */
   modifications: TripModifications_Modification[];
+  _unknownFields?: { [key: number]: Uint8Array[] } | undefined;
 }
 
 /** A `Modification` message replaces a span of n stop times from each affected trip starting at `start_stop_selector`. */
@@ -1227,6 +1252,7 @@ export interface TripModifications_Modification {
    * In POSIX time (i.e., number of seconds since January 1st 1970 00:00:00 UTC).
    */
   lastModifiedTime?: number | undefined;
+  _unknownFields?: { [key: number]: Uint8Array[] } | undefined;
 }
 
 export interface TripModifications_SelectedTrips {
@@ -1238,6 +1264,7 @@ export interface TripModifications_SelectedTrips {
    * If it refers to a `Shape` entity in the real-time feed, the value of this field should be the one of the `shape_id` inside the entity, and _not_ the `id` of `FeedEntity`.
    */
   shapeId?: string | undefined;
+  _unknownFields?: { [key: number]: Uint8Array[] } | undefined;
 }
 
 /**
@@ -1251,6 +1278,7 @@ export interface StopSelector {
     | undefined;
   /** Must be the same as in stops.txt in the corresponding GTFS feed. */
   stopId?: string | undefined;
+  _unknownFields?: { [key: number]: Uint8Array[] } | undefined;
 }
 
 /** NOTE: This field is still experimental, and subject to change. It may be formally adopted in the future. */
@@ -1267,4 +1295,3523 @@ export interface ReplacementStop {
    * If it refers to a `Shape` entity in the real-time feed, the value of this field should be the one of the `stop_id` inside the entity, and _not_ the `id` of `FeedEntity`. The replacement stop MUST have `location_type=0` (routable stops).
    */
   stopId?: string | undefined;
+  _unknownFields?: { [key: number]: Uint8Array[] } | undefined;
+}
+
+function createBaseFeedMessage(): FeedMessage {
+  return { header: undefined, entity: [], _unknownFields: {} };
+}
+
+export const FeedMessage: MessageFns<FeedMessage> = {
+  encode(message: FeedMessage, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.header !== undefined) {
+      FeedHeader.encode(message.header, writer.uint32(10).fork()).join();
+    }
+    for (const v of message.entity) {
+      FeedEntity.encode(v!, writer.uint32(18).fork()).join();
+    }
+    if (message._unknownFields !== undefined) {
+      for (const [key, values] of globalThis.Object.entries(message._unknownFields)) {
+        const tag = parseInt(key, 10);
+        for (const value of values) {
+          writer.uint32(tag).raw(value);
+        }
+      }
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): FeedMessage {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseFeedMessage();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.header = FeedHeader.decode(reader, reader.uint32());
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.entity.push(FeedEntity.decode(reader, reader.uint32()));
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        const buf = reader.skip(tag & 7);
+
+        const list = message._unknownFields![tag];
+
+        if (list === undefined) {
+          message._unknownFields![tag] = [buf];
+        } else {
+          list.push(buf);
+        }
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  create<I extends Exact<DeepPartial<FeedMessage>, I>>(base?: I): FeedMessage {
+    return FeedMessage.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<FeedMessage>, I>>(object: I): FeedMessage {
+    const message = createBaseFeedMessage();
+    message.header = (object.header !== undefined && object.header !== null)
+      ? FeedHeader.fromPartial(object.header)
+      : undefined;
+    message.entity = object.entity?.map((e) => FeedEntity.fromPartial(e)) || [];
+    return message;
+  },
+};
+
+function createBaseFeedHeader(): FeedHeader {
+  return { gtfsRealtimeVersion: "", incrementality: 0, timestamp: 0, feedVersion: "", _unknownFields: {} };
+}
+
+export const FeedHeader: MessageFns<FeedHeader> = {
+  encode(message: FeedHeader, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.gtfsRealtimeVersion !== undefined) {
+      writer.uint32(10).string(message.gtfsRealtimeVersion);
+    }
+    if (message.incrementality !== undefined && message.incrementality !== 0) {
+      writer.uint32(16).int32(message.incrementality);
+    }
+    if (message.timestamp !== undefined && message.timestamp !== 0) {
+      writer.uint32(24).uint64(message.timestamp);
+    }
+    if (message.feedVersion !== undefined && message.feedVersion !== "") {
+      writer.uint32(34).string(message.feedVersion);
+    }
+    if (message._unknownFields !== undefined) {
+      for (const [key, values] of globalThis.Object.entries(message._unknownFields)) {
+        const tag = parseInt(key, 10);
+        for (const value of values) {
+          writer.uint32(tag).raw(value);
+        }
+      }
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): FeedHeader {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseFeedHeader();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.gtfsRealtimeVersion = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 16) {
+              break;
+            }
+
+            message.incrementality = reader.int32() as any;
+            continue;
+          }
+          case 3: {
+            if (tag !== 24) {
+              break;
+            }
+
+            message.timestamp = longToNumber(reader.uint64());
+            continue;
+          }
+          case 4: {
+            if (tag !== 34) {
+              break;
+            }
+
+            message.feedVersion = reader.string();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        const buf = reader.skip(tag & 7);
+
+        const list = message._unknownFields![tag];
+
+        if (list === undefined) {
+          message._unknownFields![tag] = [buf];
+        } else {
+          list.push(buf);
+        }
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  create<I extends Exact<DeepPartial<FeedHeader>, I>>(base?: I): FeedHeader {
+    return FeedHeader.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<FeedHeader>, I>>(object: I): FeedHeader {
+    const message = createBaseFeedHeader();
+    message.gtfsRealtimeVersion = object.gtfsRealtimeVersion ?? "";
+    message.incrementality = object.incrementality ?? 0;
+    message.timestamp = object.timestamp ?? 0;
+    message.feedVersion = object.feedVersion ?? "";
+    return message;
+  },
+};
+
+function createBaseFeedEntity(): FeedEntity {
+  return {
+    id: "",
+    isDeleted: false,
+    tripUpdate: undefined,
+    vehicle: undefined,
+    alert: undefined,
+    shape: undefined,
+    stop: undefined,
+    tripModifications: undefined,
+    _unknownFields: {},
+  };
+}
+
+export const FeedEntity: MessageFns<FeedEntity> = {
+  encode(message: FeedEntity, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.id !== undefined) {
+      writer.uint32(10).string(message.id);
+    }
+    if (message.isDeleted !== undefined && message.isDeleted !== false) {
+      writer.uint32(16).bool(message.isDeleted);
+    }
+    if (message.tripUpdate !== undefined) {
+      TripUpdate.encode(message.tripUpdate, writer.uint32(26).fork()).join();
+    }
+    if (message.vehicle !== undefined) {
+      VehiclePosition.encode(message.vehicle, writer.uint32(34).fork()).join();
+    }
+    if (message.alert !== undefined) {
+      Alert.encode(message.alert, writer.uint32(42).fork()).join();
+    }
+    if (message.shape !== undefined) {
+      Shape.encode(message.shape, writer.uint32(50).fork()).join();
+    }
+    if (message.stop !== undefined) {
+      Stop.encode(message.stop, writer.uint32(58).fork()).join();
+    }
+    if (message.tripModifications !== undefined) {
+      TripModifications.encode(message.tripModifications, writer.uint32(66).fork()).join();
+    }
+    if (message._unknownFields !== undefined) {
+      for (const [key, values] of globalThis.Object.entries(message._unknownFields)) {
+        const tag = parseInt(key, 10);
+        for (const value of values) {
+          writer.uint32(tag).raw(value);
+        }
+      }
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): FeedEntity {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseFeedEntity();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.id = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 16) {
+              break;
+            }
+
+            message.isDeleted = reader.bool();
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
+
+            message.tripUpdate = TripUpdate.decode(reader, reader.uint32());
+            continue;
+          }
+          case 4: {
+            if (tag !== 34) {
+              break;
+            }
+
+            message.vehicle = VehiclePosition.decode(reader, reader.uint32());
+            continue;
+          }
+          case 5: {
+            if (tag !== 42) {
+              break;
+            }
+
+            message.alert = Alert.decode(reader, reader.uint32());
+            continue;
+          }
+          case 6: {
+            if (tag !== 50) {
+              break;
+            }
+
+            message.shape = Shape.decode(reader, reader.uint32());
+            continue;
+          }
+          case 7: {
+            if (tag !== 58) {
+              break;
+            }
+
+            message.stop = Stop.decode(reader, reader.uint32());
+            continue;
+          }
+          case 8: {
+            if (tag !== 66) {
+              break;
+            }
+
+            message.tripModifications = TripModifications.decode(reader, reader.uint32());
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        const buf = reader.skip(tag & 7);
+
+        const list = message._unknownFields![tag];
+
+        if (list === undefined) {
+          message._unknownFields![tag] = [buf];
+        } else {
+          list.push(buf);
+        }
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  create<I extends Exact<DeepPartial<FeedEntity>, I>>(base?: I): FeedEntity {
+    return FeedEntity.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<FeedEntity>, I>>(object: I): FeedEntity {
+    const message = createBaseFeedEntity();
+    message.id = object.id ?? "";
+    message.isDeleted = object.isDeleted ?? false;
+    message.tripUpdate = (object.tripUpdate !== undefined && object.tripUpdate !== null)
+      ? TripUpdate.fromPartial(object.tripUpdate)
+      : undefined;
+    message.vehicle = (object.vehicle !== undefined && object.vehicle !== null)
+      ? VehiclePosition.fromPartial(object.vehicle)
+      : undefined;
+    message.alert = (object.alert !== undefined && object.alert !== null) ? Alert.fromPartial(object.alert) : undefined;
+    message.shape = (object.shape !== undefined && object.shape !== null) ? Shape.fromPartial(object.shape) : undefined;
+    message.stop = (object.stop !== undefined && object.stop !== null) ? Stop.fromPartial(object.stop) : undefined;
+    message.tripModifications = (object.tripModifications !== undefined && object.tripModifications !== null)
+      ? TripModifications.fromPartial(object.tripModifications)
+      : undefined;
+    return message;
+  },
+};
+
+function createBaseTripUpdate(): TripUpdate {
+  return {
+    trip: undefined,
+    vehicle: undefined,
+    stopTimeUpdate: [],
+    timestamp: 0,
+    delay: 0,
+    tripProperties: undefined,
+    _unknownFields: {},
+  };
+}
+
+export const TripUpdate: MessageFns<TripUpdate> = {
+  encode(message: TripUpdate, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.trip !== undefined) {
+      TripDescriptor.encode(message.trip, writer.uint32(10).fork()).join();
+    }
+    if (message.vehicle !== undefined) {
+      VehicleDescriptor.encode(message.vehicle, writer.uint32(26).fork()).join();
+    }
+    for (const v of message.stopTimeUpdate) {
+      TripUpdate_StopTimeUpdate.encode(v!, writer.uint32(18).fork()).join();
+    }
+    if (message.timestamp !== undefined && message.timestamp !== 0) {
+      writer.uint32(32).uint64(message.timestamp);
+    }
+    if (message.delay !== undefined && message.delay !== 0) {
+      writer.uint32(40).int32(message.delay);
+    }
+    if (message.tripProperties !== undefined) {
+      TripUpdate_TripProperties.encode(message.tripProperties, writer.uint32(50).fork()).join();
+    }
+    if (message._unknownFields !== undefined) {
+      for (const [key, values] of globalThis.Object.entries(message._unknownFields)) {
+        const tag = parseInt(key, 10);
+        for (const value of values) {
+          writer.uint32(tag).raw(value);
+        }
+      }
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): TripUpdate {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseTripUpdate();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.trip = TripDescriptor.decode(reader, reader.uint32());
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
+
+            message.vehicle = VehicleDescriptor.decode(reader, reader.uint32());
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.stopTimeUpdate.push(TripUpdate_StopTimeUpdate.decode(reader, reader.uint32()));
+            continue;
+          }
+          case 4: {
+            if (tag !== 32) {
+              break;
+            }
+
+            message.timestamp = longToNumber(reader.uint64());
+            continue;
+          }
+          case 5: {
+            if (tag !== 40) {
+              break;
+            }
+
+            message.delay = reader.int32();
+            continue;
+          }
+          case 6: {
+            if (tag !== 50) {
+              break;
+            }
+
+            message.tripProperties = TripUpdate_TripProperties.decode(reader, reader.uint32());
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        const buf = reader.skip(tag & 7);
+
+        const list = message._unknownFields![tag];
+
+        if (list === undefined) {
+          message._unknownFields![tag] = [buf];
+        } else {
+          list.push(buf);
+        }
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  create<I extends Exact<DeepPartial<TripUpdate>, I>>(base?: I): TripUpdate {
+    return TripUpdate.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<TripUpdate>, I>>(object: I): TripUpdate {
+    const message = createBaseTripUpdate();
+    message.trip = (object.trip !== undefined && object.trip !== null)
+      ? TripDescriptor.fromPartial(object.trip)
+      : undefined;
+    message.vehicle = (object.vehicle !== undefined && object.vehicle !== null)
+      ? VehicleDescriptor.fromPartial(object.vehicle)
+      : undefined;
+    message.stopTimeUpdate = object.stopTimeUpdate?.map((e) => TripUpdate_StopTimeUpdate.fromPartial(e)) || [];
+    message.timestamp = object.timestamp ?? 0;
+    message.delay = object.delay ?? 0;
+    message.tripProperties = (object.tripProperties !== undefined && object.tripProperties !== null)
+      ? TripUpdate_TripProperties.fromPartial(object.tripProperties)
+      : undefined;
+    return message;
+  },
+};
+
+function createBaseTripUpdate_StopTimeEvent(): TripUpdate_StopTimeEvent {
+  return { delay: 0, time: 0, uncertainty: 0, scheduledTime: 0, _unknownFields: {} };
+}
+
+export const TripUpdate_StopTimeEvent: MessageFns<TripUpdate_StopTimeEvent> = {
+  encode(message: TripUpdate_StopTimeEvent, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.delay !== undefined && message.delay !== 0) {
+      writer.uint32(8).int32(message.delay);
+    }
+    if (message.time !== undefined && message.time !== 0) {
+      writer.uint32(16).int64(message.time);
+    }
+    if (message.uncertainty !== undefined && message.uncertainty !== 0) {
+      writer.uint32(24).int32(message.uncertainty);
+    }
+    if (message.scheduledTime !== undefined && message.scheduledTime !== 0) {
+      writer.uint32(32).int64(message.scheduledTime);
+    }
+    if (message._unknownFields !== undefined) {
+      for (const [key, values] of globalThis.Object.entries(message._unknownFields)) {
+        const tag = parseInt(key, 10);
+        for (const value of values) {
+          writer.uint32(tag).raw(value);
+        }
+      }
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): TripUpdate_StopTimeEvent {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseTripUpdate_StopTimeEvent();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 8) {
+              break;
+            }
+
+            message.delay = reader.int32();
+            continue;
+          }
+          case 2: {
+            if (tag !== 16) {
+              break;
+            }
+
+            message.time = longToNumber(reader.int64());
+            continue;
+          }
+          case 3: {
+            if (tag !== 24) {
+              break;
+            }
+
+            message.uncertainty = reader.int32();
+            continue;
+          }
+          case 4: {
+            if (tag !== 32) {
+              break;
+            }
+
+            message.scheduledTime = longToNumber(reader.int64());
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        const buf = reader.skip(tag & 7);
+
+        const list = message._unknownFields![tag];
+
+        if (list === undefined) {
+          message._unknownFields![tag] = [buf];
+        } else {
+          list.push(buf);
+        }
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  create<I extends Exact<DeepPartial<TripUpdate_StopTimeEvent>, I>>(base?: I): TripUpdate_StopTimeEvent {
+    return TripUpdate_StopTimeEvent.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<TripUpdate_StopTimeEvent>, I>>(object: I): TripUpdate_StopTimeEvent {
+    const message = createBaseTripUpdate_StopTimeEvent();
+    message.delay = object.delay ?? 0;
+    message.time = object.time ?? 0;
+    message.uncertainty = object.uncertainty ?? 0;
+    message.scheduledTime = object.scheduledTime ?? 0;
+    return message;
+  },
+};
+
+function createBaseTripUpdate_StopTimeUpdate(): TripUpdate_StopTimeUpdate {
+  return {
+    stopSequence: 0,
+    stopId: "",
+    arrival: undefined,
+    departure: undefined,
+    departureOccupancyStatus: 0,
+    scheduleRelationship: 0,
+    stopTimeProperties: undefined,
+    _unknownFields: {},
+  };
+}
+
+export const TripUpdate_StopTimeUpdate: MessageFns<TripUpdate_StopTimeUpdate> = {
+  encode(message: TripUpdate_StopTimeUpdate, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.stopSequence !== undefined && message.stopSequence !== 0) {
+      writer.uint32(8).uint32(message.stopSequence);
+    }
+    if (message.stopId !== undefined && message.stopId !== "") {
+      writer.uint32(34).string(message.stopId);
+    }
+    if (message.arrival !== undefined) {
+      TripUpdate_StopTimeEvent.encode(message.arrival, writer.uint32(18).fork()).join();
+    }
+    if (message.departure !== undefined) {
+      TripUpdate_StopTimeEvent.encode(message.departure, writer.uint32(26).fork()).join();
+    }
+    if (message.departureOccupancyStatus !== undefined && message.departureOccupancyStatus !== 0) {
+      writer.uint32(56).int32(message.departureOccupancyStatus);
+    }
+    if (message.scheduleRelationship !== undefined && message.scheduleRelationship !== 0) {
+      writer.uint32(40).int32(message.scheduleRelationship);
+    }
+    if (message.stopTimeProperties !== undefined) {
+      TripUpdate_StopTimeUpdate_StopTimeProperties.encode(message.stopTimeProperties, writer.uint32(50).fork()).join();
+    }
+    if (message._unknownFields !== undefined) {
+      for (const [key, values] of globalThis.Object.entries(message._unknownFields)) {
+        const tag = parseInt(key, 10);
+        for (const value of values) {
+          writer.uint32(tag).raw(value);
+        }
+      }
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): TripUpdate_StopTimeUpdate {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseTripUpdate_StopTimeUpdate();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 8) {
+              break;
+            }
+
+            message.stopSequence = reader.uint32();
+            continue;
+          }
+          case 4: {
+            if (tag !== 34) {
+              break;
+            }
+
+            message.stopId = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.arrival = TripUpdate_StopTimeEvent.decode(reader, reader.uint32());
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
+
+            message.departure = TripUpdate_StopTimeEvent.decode(reader, reader.uint32());
+            continue;
+          }
+          case 7: {
+            if (tag !== 56) {
+              break;
+            }
+
+            message.departureOccupancyStatus = reader.int32() as any;
+            continue;
+          }
+          case 5: {
+            if (tag !== 40) {
+              break;
+            }
+
+            message.scheduleRelationship = reader.int32() as any;
+            continue;
+          }
+          case 6: {
+            if (tag !== 50) {
+              break;
+            }
+
+            message.stopTimeProperties = TripUpdate_StopTimeUpdate_StopTimeProperties.decode(reader, reader.uint32());
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        const buf = reader.skip(tag & 7);
+
+        const list = message._unknownFields![tag];
+
+        if (list === undefined) {
+          message._unknownFields![tag] = [buf];
+        } else {
+          list.push(buf);
+        }
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  create<I extends Exact<DeepPartial<TripUpdate_StopTimeUpdate>, I>>(base?: I): TripUpdate_StopTimeUpdate {
+    return TripUpdate_StopTimeUpdate.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<TripUpdate_StopTimeUpdate>, I>>(object: I): TripUpdate_StopTimeUpdate {
+    const message = createBaseTripUpdate_StopTimeUpdate();
+    message.stopSequence = object.stopSequence ?? 0;
+    message.stopId = object.stopId ?? "";
+    message.arrival = (object.arrival !== undefined && object.arrival !== null)
+      ? TripUpdate_StopTimeEvent.fromPartial(object.arrival)
+      : undefined;
+    message.departure = (object.departure !== undefined && object.departure !== null)
+      ? TripUpdate_StopTimeEvent.fromPartial(object.departure)
+      : undefined;
+    message.departureOccupancyStatus = object.departureOccupancyStatus ?? 0;
+    message.scheduleRelationship = object.scheduleRelationship ?? 0;
+    message.stopTimeProperties = (object.stopTimeProperties !== undefined && object.stopTimeProperties !== null)
+      ? TripUpdate_StopTimeUpdate_StopTimeProperties.fromPartial(object.stopTimeProperties)
+      : undefined;
+    return message;
+  },
+};
+
+function createBaseTripUpdate_StopTimeUpdate_StopTimeProperties(): TripUpdate_StopTimeUpdate_StopTimeProperties {
+  return { assignedStopId: "", stopHeadsign: "", pickupType: 0, dropOffType: 0, _unknownFields: {} };
+}
+
+export const TripUpdate_StopTimeUpdate_StopTimeProperties: MessageFns<TripUpdate_StopTimeUpdate_StopTimeProperties> = {
+  encode(
+    message: TripUpdate_StopTimeUpdate_StopTimeProperties,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
+    if (message.assignedStopId !== undefined && message.assignedStopId !== "") {
+      writer.uint32(10).string(message.assignedStopId);
+    }
+    if (message.stopHeadsign !== undefined && message.stopHeadsign !== "") {
+      writer.uint32(18).string(message.stopHeadsign);
+    }
+    if (message.pickupType !== undefined && message.pickupType !== 0) {
+      writer.uint32(24).int32(message.pickupType);
+    }
+    if (message.dropOffType !== undefined && message.dropOffType !== 0) {
+      writer.uint32(32).int32(message.dropOffType);
+    }
+    if (message._unknownFields !== undefined) {
+      for (const [key, values] of globalThis.Object.entries(message._unknownFields)) {
+        const tag = parseInt(key, 10);
+        for (const value of values) {
+          writer.uint32(tag).raw(value);
+        }
+      }
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): TripUpdate_StopTimeUpdate_StopTimeProperties {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseTripUpdate_StopTimeUpdate_StopTimeProperties();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.assignedStopId = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.stopHeadsign = reader.string();
+            continue;
+          }
+          case 3: {
+            if (tag !== 24) {
+              break;
+            }
+
+            message.pickupType = reader.int32() as any;
+            continue;
+          }
+          case 4: {
+            if (tag !== 32) {
+              break;
+            }
+
+            message.dropOffType = reader.int32() as any;
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        const buf = reader.skip(tag & 7);
+
+        const list = message._unknownFields![tag];
+
+        if (list === undefined) {
+          message._unknownFields![tag] = [buf];
+        } else {
+          list.push(buf);
+        }
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  create<I extends Exact<DeepPartial<TripUpdate_StopTimeUpdate_StopTimeProperties>, I>>(
+    base?: I,
+  ): TripUpdate_StopTimeUpdate_StopTimeProperties {
+    return TripUpdate_StopTimeUpdate_StopTimeProperties.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<TripUpdate_StopTimeUpdate_StopTimeProperties>, I>>(
+    object: I,
+  ): TripUpdate_StopTimeUpdate_StopTimeProperties {
+    const message = createBaseTripUpdate_StopTimeUpdate_StopTimeProperties();
+    message.assignedStopId = object.assignedStopId ?? "";
+    message.stopHeadsign = object.stopHeadsign ?? "";
+    message.pickupType = object.pickupType ?? 0;
+    message.dropOffType = object.dropOffType ?? 0;
+    return message;
+  },
+};
+
+function createBaseTripUpdate_TripProperties(): TripUpdate_TripProperties {
+  return {
+    tripId: "",
+    startDate: "",
+    startTime: "",
+    shapeId: "",
+    tripHeadsign: "",
+    tripShortName: "",
+    _unknownFields: {},
+  };
+}
+
+export const TripUpdate_TripProperties: MessageFns<TripUpdate_TripProperties> = {
+  encode(message: TripUpdate_TripProperties, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.tripId !== undefined && message.tripId !== "") {
+      writer.uint32(10).string(message.tripId);
+    }
+    if (message.startDate !== undefined && message.startDate !== "") {
+      writer.uint32(18).string(message.startDate);
+    }
+    if (message.startTime !== undefined && message.startTime !== "") {
+      writer.uint32(26).string(message.startTime);
+    }
+    if (message.shapeId !== undefined && message.shapeId !== "") {
+      writer.uint32(34).string(message.shapeId);
+    }
+    if (message.tripHeadsign !== undefined && message.tripHeadsign !== "") {
+      writer.uint32(42).string(message.tripHeadsign);
+    }
+    if (message.tripShortName !== undefined && message.tripShortName !== "") {
+      writer.uint32(50).string(message.tripShortName);
+    }
+    if (message._unknownFields !== undefined) {
+      for (const [key, values] of globalThis.Object.entries(message._unknownFields)) {
+        const tag = parseInt(key, 10);
+        for (const value of values) {
+          writer.uint32(tag).raw(value);
+        }
+      }
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): TripUpdate_TripProperties {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseTripUpdate_TripProperties();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.tripId = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.startDate = reader.string();
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
+
+            message.startTime = reader.string();
+            continue;
+          }
+          case 4: {
+            if (tag !== 34) {
+              break;
+            }
+
+            message.shapeId = reader.string();
+            continue;
+          }
+          case 5: {
+            if (tag !== 42) {
+              break;
+            }
+
+            message.tripHeadsign = reader.string();
+            continue;
+          }
+          case 6: {
+            if (tag !== 50) {
+              break;
+            }
+
+            message.tripShortName = reader.string();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        const buf = reader.skip(tag & 7);
+
+        const list = message._unknownFields![tag];
+
+        if (list === undefined) {
+          message._unknownFields![tag] = [buf];
+        } else {
+          list.push(buf);
+        }
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  create<I extends Exact<DeepPartial<TripUpdate_TripProperties>, I>>(base?: I): TripUpdate_TripProperties {
+    return TripUpdate_TripProperties.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<TripUpdate_TripProperties>, I>>(object: I): TripUpdate_TripProperties {
+    const message = createBaseTripUpdate_TripProperties();
+    message.tripId = object.tripId ?? "";
+    message.startDate = object.startDate ?? "";
+    message.startTime = object.startTime ?? "";
+    message.shapeId = object.shapeId ?? "";
+    message.tripHeadsign = object.tripHeadsign ?? "";
+    message.tripShortName = object.tripShortName ?? "";
+    return message;
+  },
+};
+
+function createBaseVehiclePosition(): VehiclePosition {
+  return {
+    trip: undefined,
+    vehicle: undefined,
+    position: undefined,
+    currentStopSequence: 0,
+    stopId: "",
+    currentStatus: 2,
+    timestamp: 0,
+    congestionLevel: 0,
+    occupancyStatus: 0,
+    occupancyPercentage: 0,
+    multiCarriageDetails: [],
+    _unknownFields: {},
+  };
+}
+
+export const VehiclePosition: MessageFns<VehiclePosition> = {
+  encode(message: VehiclePosition, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.trip !== undefined) {
+      TripDescriptor.encode(message.trip, writer.uint32(10).fork()).join();
+    }
+    if (message.vehicle !== undefined) {
+      VehicleDescriptor.encode(message.vehicle, writer.uint32(66).fork()).join();
+    }
+    if (message.position !== undefined) {
+      Position.encode(message.position, writer.uint32(18).fork()).join();
+    }
+    if (message.currentStopSequence !== undefined && message.currentStopSequence !== 0) {
+      writer.uint32(24).uint32(message.currentStopSequence);
+    }
+    if (message.stopId !== undefined && message.stopId !== "") {
+      writer.uint32(58).string(message.stopId);
+    }
+    if (message.currentStatus !== undefined && message.currentStatus !== 2) {
+      writer.uint32(32).int32(message.currentStatus);
+    }
+    if (message.timestamp !== undefined && message.timestamp !== 0) {
+      writer.uint32(40).uint64(message.timestamp);
+    }
+    if (message.congestionLevel !== undefined && message.congestionLevel !== 0) {
+      writer.uint32(48).int32(message.congestionLevel);
+    }
+    if (message.occupancyStatus !== undefined && message.occupancyStatus !== 0) {
+      writer.uint32(72).int32(message.occupancyStatus);
+    }
+    if (message.occupancyPercentage !== undefined && message.occupancyPercentage !== 0) {
+      writer.uint32(80).uint32(message.occupancyPercentage);
+    }
+    for (const v of message.multiCarriageDetails) {
+      VehiclePosition_CarriageDetails.encode(v!, writer.uint32(90).fork()).join();
+    }
+    if (message._unknownFields !== undefined) {
+      for (const [key, values] of globalThis.Object.entries(message._unknownFields)) {
+        const tag = parseInt(key, 10);
+        for (const value of values) {
+          writer.uint32(tag).raw(value);
+        }
+      }
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): VehiclePosition {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseVehiclePosition();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.trip = TripDescriptor.decode(reader, reader.uint32());
+            continue;
+          }
+          case 8: {
+            if (tag !== 66) {
+              break;
+            }
+
+            message.vehicle = VehicleDescriptor.decode(reader, reader.uint32());
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.position = Position.decode(reader, reader.uint32());
+            continue;
+          }
+          case 3: {
+            if (tag !== 24) {
+              break;
+            }
+
+            message.currentStopSequence = reader.uint32();
+            continue;
+          }
+          case 7: {
+            if (tag !== 58) {
+              break;
+            }
+
+            message.stopId = reader.string();
+            continue;
+          }
+          case 4: {
+            if (tag !== 32) {
+              break;
+            }
+
+            message.currentStatus = reader.int32() as any;
+            continue;
+          }
+          case 5: {
+            if (tag !== 40) {
+              break;
+            }
+
+            message.timestamp = longToNumber(reader.uint64());
+            continue;
+          }
+          case 6: {
+            if (tag !== 48) {
+              break;
+            }
+
+            message.congestionLevel = reader.int32() as any;
+            continue;
+          }
+          case 9: {
+            if (tag !== 72) {
+              break;
+            }
+
+            message.occupancyStatus = reader.int32() as any;
+            continue;
+          }
+          case 10: {
+            if (tag !== 80) {
+              break;
+            }
+
+            message.occupancyPercentage = reader.uint32();
+            continue;
+          }
+          case 11: {
+            if (tag !== 90) {
+              break;
+            }
+
+            message.multiCarriageDetails.push(VehiclePosition_CarriageDetails.decode(reader, reader.uint32()));
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        const buf = reader.skip(tag & 7);
+
+        const list = message._unknownFields![tag];
+
+        if (list === undefined) {
+          message._unknownFields![tag] = [buf];
+        } else {
+          list.push(buf);
+        }
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  create<I extends Exact<DeepPartial<VehiclePosition>, I>>(base?: I): VehiclePosition {
+    return VehiclePosition.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<VehiclePosition>, I>>(object: I): VehiclePosition {
+    const message = createBaseVehiclePosition();
+    message.trip = (object.trip !== undefined && object.trip !== null)
+      ? TripDescriptor.fromPartial(object.trip)
+      : undefined;
+    message.vehicle = (object.vehicle !== undefined && object.vehicle !== null)
+      ? VehicleDescriptor.fromPartial(object.vehicle)
+      : undefined;
+    message.position = (object.position !== undefined && object.position !== null)
+      ? Position.fromPartial(object.position)
+      : undefined;
+    message.currentStopSequence = object.currentStopSequence ?? 0;
+    message.stopId = object.stopId ?? "";
+    message.currentStatus = object.currentStatus ?? 2;
+    message.timestamp = object.timestamp ?? 0;
+    message.congestionLevel = object.congestionLevel ?? 0;
+    message.occupancyStatus = object.occupancyStatus ?? 0;
+    message.occupancyPercentage = object.occupancyPercentage ?? 0;
+    message.multiCarriageDetails =
+      object.multiCarriageDetails?.map((e) => VehiclePosition_CarriageDetails.fromPartial(e)) || [];
+    return message;
+  },
+};
+
+function createBaseVehiclePosition_CarriageDetails(): VehiclePosition_CarriageDetails {
+  return { id: "", label: "", occupancyStatus: 7, occupancyPercentage: -1, carriageSequence: 0, _unknownFields: {} };
+}
+
+export const VehiclePosition_CarriageDetails: MessageFns<VehiclePosition_CarriageDetails> = {
+  encode(message: VehiclePosition_CarriageDetails, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.id !== undefined && message.id !== "") {
+      writer.uint32(10).string(message.id);
+    }
+    if (message.label !== undefined && message.label !== "") {
+      writer.uint32(18).string(message.label);
+    }
+    if (message.occupancyStatus !== undefined && message.occupancyStatus !== 7) {
+      writer.uint32(24).int32(message.occupancyStatus);
+    }
+    if (message.occupancyPercentage !== undefined && message.occupancyPercentage !== -1) {
+      writer.uint32(32).int32(message.occupancyPercentage);
+    }
+    if (message.carriageSequence !== undefined && message.carriageSequence !== 0) {
+      writer.uint32(40).uint32(message.carriageSequence);
+    }
+    if (message._unknownFields !== undefined) {
+      for (const [key, values] of globalThis.Object.entries(message._unknownFields)) {
+        const tag = parseInt(key, 10);
+        for (const value of values) {
+          writer.uint32(tag).raw(value);
+        }
+      }
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): VehiclePosition_CarriageDetails {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseVehiclePosition_CarriageDetails();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.id = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.label = reader.string();
+            continue;
+          }
+          case 3: {
+            if (tag !== 24) {
+              break;
+            }
+
+            message.occupancyStatus = reader.int32() as any;
+            continue;
+          }
+          case 4: {
+            if (tag !== 32) {
+              break;
+            }
+
+            message.occupancyPercentage = reader.int32();
+            continue;
+          }
+          case 5: {
+            if (tag !== 40) {
+              break;
+            }
+
+            message.carriageSequence = reader.uint32();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        const buf = reader.skip(tag & 7);
+
+        const list = message._unknownFields![tag];
+
+        if (list === undefined) {
+          message._unknownFields![tag] = [buf];
+        } else {
+          list.push(buf);
+        }
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  create<I extends Exact<DeepPartial<VehiclePosition_CarriageDetails>, I>>(base?: I): VehiclePosition_CarriageDetails {
+    return VehiclePosition_CarriageDetails.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<VehiclePosition_CarriageDetails>, I>>(
+    object: I,
+  ): VehiclePosition_CarriageDetails {
+    const message = createBaseVehiclePosition_CarriageDetails();
+    message.id = object.id ?? "";
+    message.label = object.label ?? "";
+    message.occupancyStatus = object.occupancyStatus ?? 7;
+    message.occupancyPercentage = object.occupancyPercentage ?? -1;
+    message.carriageSequence = object.carriageSequence ?? 0;
+    return message;
+  },
+};
+
+function createBaseAlert(): Alert {
+  return {
+    activePeriod: [],
+    communicationPeriod: [],
+    impactPeriod: [],
+    informedEntity: [],
+    cause: 1,
+    effect: 8,
+    url: undefined,
+    headerText: undefined,
+    descriptionText: undefined,
+    ttsHeaderText: undefined,
+    ttsDescriptionText: undefined,
+    severityLevel: 1,
+    causeDetail: undefined,
+    effectDetail: undefined,
+    _unknownFields: {},
+  };
+}
+
+export const Alert: MessageFns<Alert> = {
+  encode(message: Alert, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    for (const v of message.activePeriod) {
+      TimeRange.encode(v!, writer.uint32(10).fork()).join();
+    }
+    for (const v of message.communicationPeriod) {
+      TimeRange.encode(v!, writer.uint32(18).fork()).join();
+    }
+    for (const v of message.impactPeriod) {
+      TimeRange.encode(v!, writer.uint32(26).fork()).join();
+    }
+    for (const v of message.informedEntity) {
+      EntitySelector.encode(v!, writer.uint32(42).fork()).join();
+    }
+    if (message.cause !== undefined && message.cause !== 1) {
+      writer.uint32(48).int32(message.cause);
+    }
+    if (message.effect !== undefined && message.effect !== 8) {
+      writer.uint32(56).int32(message.effect);
+    }
+    if (message.url !== undefined) {
+      TranslatedString.encode(message.url, writer.uint32(66).fork()).join();
+    }
+    if (message.headerText !== undefined) {
+      TranslatedString.encode(message.headerText, writer.uint32(82).fork()).join();
+    }
+    if (message.descriptionText !== undefined) {
+      TranslatedString.encode(message.descriptionText, writer.uint32(90).fork()).join();
+    }
+    if (message.ttsHeaderText !== undefined) {
+      TranslatedString.encode(message.ttsHeaderText, writer.uint32(98).fork()).join();
+    }
+    if (message.ttsDescriptionText !== undefined) {
+      TranslatedString.encode(message.ttsDescriptionText, writer.uint32(106).fork()).join();
+    }
+    if (message.severityLevel !== undefined && message.severityLevel !== 1) {
+      writer.uint32(112).int32(message.severityLevel);
+    }
+    if (message.causeDetail !== undefined) {
+      TranslatedString.encode(message.causeDetail, writer.uint32(138).fork()).join();
+    }
+    if (message.effectDetail !== undefined) {
+      TranslatedString.encode(message.effectDetail, writer.uint32(146).fork()).join();
+    }
+    if (message._unknownFields !== undefined) {
+      for (const [key, values] of globalThis.Object.entries(message._unknownFields)) {
+        const tag = parseInt(key, 10);
+        for (const value of values) {
+          writer.uint32(tag).raw(value);
+        }
+      }
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): Alert {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseAlert();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.activePeriod.push(TimeRange.decode(reader, reader.uint32()));
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.communicationPeriod.push(TimeRange.decode(reader, reader.uint32()));
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
+
+            message.impactPeriod.push(TimeRange.decode(reader, reader.uint32()));
+            continue;
+          }
+          case 5: {
+            if (tag !== 42) {
+              break;
+            }
+
+            message.informedEntity.push(EntitySelector.decode(reader, reader.uint32()));
+            continue;
+          }
+          case 6: {
+            if (tag !== 48) {
+              break;
+            }
+
+            message.cause = reader.int32() as any;
+            continue;
+          }
+          case 7: {
+            if (tag !== 56) {
+              break;
+            }
+
+            message.effect = reader.int32() as any;
+            continue;
+          }
+          case 8: {
+            if (tag !== 66) {
+              break;
+            }
+
+            message.url = TranslatedString.decode(reader, reader.uint32());
+            continue;
+          }
+          case 10: {
+            if (tag !== 82) {
+              break;
+            }
+
+            message.headerText = TranslatedString.decode(reader, reader.uint32());
+            continue;
+          }
+          case 11: {
+            if (tag !== 90) {
+              break;
+            }
+
+            message.descriptionText = TranslatedString.decode(reader, reader.uint32());
+            continue;
+          }
+          case 12: {
+            if (tag !== 98) {
+              break;
+            }
+
+            message.ttsHeaderText = TranslatedString.decode(reader, reader.uint32());
+            continue;
+          }
+          case 13: {
+            if (tag !== 106) {
+              break;
+            }
+
+            message.ttsDescriptionText = TranslatedString.decode(reader, reader.uint32());
+            continue;
+          }
+          case 14: {
+            if (tag !== 112) {
+              break;
+            }
+
+            message.severityLevel = reader.int32() as any;
+            continue;
+          }
+          case 17: {
+            if (tag !== 138) {
+              break;
+            }
+
+            message.causeDetail = TranslatedString.decode(reader, reader.uint32());
+            continue;
+          }
+          case 18: {
+            if (tag !== 146) {
+              break;
+            }
+
+            message.effectDetail = TranslatedString.decode(reader, reader.uint32());
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        const buf = reader.skip(tag & 7);
+
+        const list = message._unknownFields![tag];
+
+        if (list === undefined) {
+          message._unknownFields![tag] = [buf];
+        } else {
+          list.push(buf);
+        }
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  create<I extends Exact<DeepPartial<Alert>, I>>(base?: I): Alert {
+    return Alert.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<Alert>, I>>(object: I): Alert {
+    const message = createBaseAlert();
+    message.activePeriod = object.activePeriod?.map((e) => TimeRange.fromPartial(e)) || [];
+    message.communicationPeriod = object.communicationPeriod?.map((e) => TimeRange.fromPartial(e)) || [];
+    message.impactPeriod = object.impactPeriod?.map((e) => TimeRange.fromPartial(e)) || [];
+    message.informedEntity = object.informedEntity?.map((e) => EntitySelector.fromPartial(e)) || [];
+    message.cause = object.cause ?? 1;
+    message.effect = object.effect ?? 8;
+    message.url = (object.url !== undefined && object.url !== null)
+      ? TranslatedString.fromPartial(object.url)
+      : undefined;
+    message.headerText = (object.headerText !== undefined && object.headerText !== null)
+      ? TranslatedString.fromPartial(object.headerText)
+      : undefined;
+    message.descriptionText = (object.descriptionText !== undefined && object.descriptionText !== null)
+      ? TranslatedString.fromPartial(object.descriptionText)
+      : undefined;
+    message.ttsHeaderText = (object.ttsHeaderText !== undefined && object.ttsHeaderText !== null)
+      ? TranslatedString.fromPartial(object.ttsHeaderText)
+      : undefined;
+    message.ttsDescriptionText = (object.ttsDescriptionText !== undefined && object.ttsDescriptionText !== null)
+      ? TranslatedString.fromPartial(object.ttsDescriptionText)
+      : undefined;
+    message.severityLevel = object.severityLevel ?? 1;
+    message.causeDetail = (object.causeDetail !== undefined && object.causeDetail !== null)
+      ? TranslatedString.fromPartial(object.causeDetail)
+      : undefined;
+    message.effectDetail = (object.effectDetail !== undefined && object.effectDetail !== null)
+      ? TranslatedString.fromPartial(object.effectDetail)
+      : undefined;
+    return message;
+  },
+};
+
+function createBaseTimeRange(): TimeRange {
+  return { start: 0, end: 0, _unknownFields: {} };
+}
+
+export const TimeRange: MessageFns<TimeRange> = {
+  encode(message: TimeRange, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.start !== undefined && message.start !== 0) {
+      writer.uint32(8).uint64(message.start);
+    }
+    if (message.end !== undefined && message.end !== 0) {
+      writer.uint32(16).uint64(message.end);
+    }
+    if (message._unknownFields !== undefined) {
+      for (const [key, values] of globalThis.Object.entries(message._unknownFields)) {
+        const tag = parseInt(key, 10);
+        for (const value of values) {
+          writer.uint32(tag).raw(value);
+        }
+      }
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): TimeRange {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseTimeRange();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 8) {
+              break;
+            }
+
+            message.start = longToNumber(reader.uint64());
+            continue;
+          }
+          case 2: {
+            if (tag !== 16) {
+              break;
+            }
+
+            message.end = longToNumber(reader.uint64());
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        const buf = reader.skip(tag & 7);
+
+        const list = message._unknownFields![tag];
+
+        if (list === undefined) {
+          message._unknownFields![tag] = [buf];
+        } else {
+          list.push(buf);
+        }
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  create<I extends Exact<DeepPartial<TimeRange>, I>>(base?: I): TimeRange {
+    return TimeRange.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<TimeRange>, I>>(object: I): TimeRange {
+    const message = createBaseTimeRange();
+    message.start = object.start ?? 0;
+    message.end = object.end ?? 0;
+    return message;
+  },
+};
+
+function createBasePosition(): Position {
+  return { latitude: 0, longitude: 0, bearing: 0, odometer: 0, speed: 0, _unknownFields: {} };
+}
+
+export const Position: MessageFns<Position> = {
+  encode(message: Position, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.latitude !== undefined) {
+      writer.uint32(13).float(message.latitude);
+    }
+    if (message.longitude !== undefined) {
+      writer.uint32(21).float(message.longitude);
+    }
+    if (message.bearing !== undefined && message.bearing !== 0) {
+      writer.uint32(29).float(message.bearing);
+    }
+    if (message.odometer !== undefined && message.odometer !== 0) {
+      writer.uint32(33).double(message.odometer);
+    }
+    if (message.speed !== undefined && message.speed !== 0) {
+      writer.uint32(45).float(message.speed);
+    }
+    if (message._unknownFields !== undefined) {
+      for (const [key, values] of globalThis.Object.entries(message._unknownFields)) {
+        const tag = parseInt(key, 10);
+        for (const value of values) {
+          writer.uint32(tag).raw(value);
+        }
+      }
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): Position {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBasePosition();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 13) {
+              break;
+            }
+
+            message.latitude = reader.float();
+            continue;
+          }
+          case 2: {
+            if (tag !== 21) {
+              break;
+            }
+
+            message.longitude = reader.float();
+            continue;
+          }
+          case 3: {
+            if (tag !== 29) {
+              break;
+            }
+
+            message.bearing = reader.float();
+            continue;
+          }
+          case 4: {
+            if (tag !== 33) {
+              break;
+            }
+
+            message.odometer = reader.double();
+            continue;
+          }
+          case 5: {
+            if (tag !== 45) {
+              break;
+            }
+
+            message.speed = reader.float();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        const buf = reader.skip(tag & 7);
+
+        const list = message._unknownFields![tag];
+
+        if (list === undefined) {
+          message._unknownFields![tag] = [buf];
+        } else {
+          list.push(buf);
+        }
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  create<I extends Exact<DeepPartial<Position>, I>>(base?: I): Position {
+    return Position.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<Position>, I>>(object: I): Position {
+    const message = createBasePosition();
+    message.latitude = object.latitude ?? 0;
+    message.longitude = object.longitude ?? 0;
+    message.bearing = object.bearing ?? 0;
+    message.odometer = object.odometer ?? 0;
+    message.speed = object.speed ?? 0;
+    return message;
+  },
+};
+
+function createBaseTripDescriptor(): TripDescriptor {
+  return {
+    tripId: "",
+    routeId: "",
+    directionId: 0,
+    startTime: "",
+    startDate: "",
+    scheduleRelationship: 0,
+    modifiedTrip: undefined,
+    _unknownFields: {},
+  };
+}
+
+export const TripDescriptor: MessageFns<TripDescriptor> = {
+  encode(message: TripDescriptor, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.tripId !== undefined && message.tripId !== "") {
+      writer.uint32(10).string(message.tripId);
+    }
+    if (message.routeId !== undefined && message.routeId !== "") {
+      writer.uint32(42).string(message.routeId);
+    }
+    if (message.directionId !== undefined && message.directionId !== 0) {
+      writer.uint32(48).uint32(message.directionId);
+    }
+    if (message.startTime !== undefined && message.startTime !== "") {
+      writer.uint32(18).string(message.startTime);
+    }
+    if (message.startDate !== undefined && message.startDate !== "") {
+      writer.uint32(26).string(message.startDate);
+    }
+    if (message.scheduleRelationship !== undefined && message.scheduleRelationship !== 0) {
+      writer.uint32(32).int32(message.scheduleRelationship);
+    }
+    if (message.modifiedTrip !== undefined) {
+      TripDescriptor_ModifiedTripSelector.encode(message.modifiedTrip, writer.uint32(58).fork()).join();
+    }
+    if (message._unknownFields !== undefined) {
+      for (const [key, values] of globalThis.Object.entries(message._unknownFields)) {
+        const tag = parseInt(key, 10);
+        for (const value of values) {
+          writer.uint32(tag).raw(value);
+        }
+      }
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): TripDescriptor {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseTripDescriptor();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.tripId = reader.string();
+            continue;
+          }
+          case 5: {
+            if (tag !== 42) {
+              break;
+            }
+
+            message.routeId = reader.string();
+            continue;
+          }
+          case 6: {
+            if (tag !== 48) {
+              break;
+            }
+
+            message.directionId = reader.uint32();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.startTime = reader.string();
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
+
+            message.startDate = reader.string();
+            continue;
+          }
+          case 4: {
+            if (tag !== 32) {
+              break;
+            }
+
+            message.scheduleRelationship = reader.int32() as any;
+            continue;
+          }
+          case 7: {
+            if (tag !== 58) {
+              break;
+            }
+
+            message.modifiedTrip = TripDescriptor_ModifiedTripSelector.decode(reader, reader.uint32());
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        const buf = reader.skip(tag & 7);
+
+        const list = message._unknownFields![tag];
+
+        if (list === undefined) {
+          message._unknownFields![tag] = [buf];
+        } else {
+          list.push(buf);
+        }
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  create<I extends Exact<DeepPartial<TripDescriptor>, I>>(base?: I): TripDescriptor {
+    return TripDescriptor.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<TripDescriptor>, I>>(object: I): TripDescriptor {
+    const message = createBaseTripDescriptor();
+    message.tripId = object.tripId ?? "";
+    message.routeId = object.routeId ?? "";
+    message.directionId = object.directionId ?? 0;
+    message.startTime = object.startTime ?? "";
+    message.startDate = object.startDate ?? "";
+    message.scheduleRelationship = object.scheduleRelationship ?? 0;
+    message.modifiedTrip = (object.modifiedTrip !== undefined && object.modifiedTrip !== null)
+      ? TripDescriptor_ModifiedTripSelector.fromPartial(object.modifiedTrip)
+      : undefined;
+    return message;
+  },
+};
+
+function createBaseTripDescriptor_ModifiedTripSelector(): TripDescriptor_ModifiedTripSelector {
+  return { modificationsId: "", affectedTripId: "", startTime: "", startDate: "", _unknownFields: {} };
+}
+
+export const TripDescriptor_ModifiedTripSelector: MessageFns<TripDescriptor_ModifiedTripSelector> = {
+  encode(message: TripDescriptor_ModifiedTripSelector, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.modificationsId !== undefined && message.modificationsId !== "") {
+      writer.uint32(10).string(message.modificationsId);
+    }
+    if (message.affectedTripId !== undefined && message.affectedTripId !== "") {
+      writer.uint32(18).string(message.affectedTripId);
+    }
+    if (message.startTime !== undefined && message.startTime !== "") {
+      writer.uint32(26).string(message.startTime);
+    }
+    if (message.startDate !== undefined && message.startDate !== "") {
+      writer.uint32(34).string(message.startDate);
+    }
+    if (message._unknownFields !== undefined) {
+      for (const [key, values] of globalThis.Object.entries(message._unknownFields)) {
+        const tag = parseInt(key, 10);
+        for (const value of values) {
+          writer.uint32(tag).raw(value);
+        }
+      }
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): TripDescriptor_ModifiedTripSelector {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseTripDescriptor_ModifiedTripSelector();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.modificationsId = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.affectedTripId = reader.string();
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
+
+            message.startTime = reader.string();
+            continue;
+          }
+          case 4: {
+            if (tag !== 34) {
+              break;
+            }
+
+            message.startDate = reader.string();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        const buf = reader.skip(tag & 7);
+
+        const list = message._unknownFields![tag];
+
+        if (list === undefined) {
+          message._unknownFields![tag] = [buf];
+        } else {
+          list.push(buf);
+        }
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  create<I extends Exact<DeepPartial<TripDescriptor_ModifiedTripSelector>, I>>(
+    base?: I,
+  ): TripDescriptor_ModifiedTripSelector {
+    return TripDescriptor_ModifiedTripSelector.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<TripDescriptor_ModifiedTripSelector>, I>>(
+    object: I,
+  ): TripDescriptor_ModifiedTripSelector {
+    const message = createBaseTripDescriptor_ModifiedTripSelector();
+    message.modificationsId = object.modificationsId ?? "";
+    message.affectedTripId = object.affectedTripId ?? "";
+    message.startTime = object.startTime ?? "";
+    message.startDate = object.startDate ?? "";
+    return message;
+  },
+};
+
+function createBaseVehicleDescriptor(): VehicleDescriptor {
+  return { id: "", label: "", licensePlate: "", wheelchairAccessible: 0, _unknownFields: {} };
+}
+
+export const VehicleDescriptor: MessageFns<VehicleDescriptor> = {
+  encode(message: VehicleDescriptor, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.id !== undefined && message.id !== "") {
+      writer.uint32(10).string(message.id);
+    }
+    if (message.label !== undefined && message.label !== "") {
+      writer.uint32(18).string(message.label);
+    }
+    if (message.licensePlate !== undefined && message.licensePlate !== "") {
+      writer.uint32(26).string(message.licensePlate);
+    }
+    if (message.wheelchairAccessible !== undefined && message.wheelchairAccessible !== 0) {
+      writer.uint32(32).int32(message.wheelchairAccessible);
+    }
+    if (message._unknownFields !== undefined) {
+      for (const [key, values] of globalThis.Object.entries(message._unknownFields)) {
+        const tag = parseInt(key, 10);
+        for (const value of values) {
+          writer.uint32(tag).raw(value);
+        }
+      }
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): VehicleDescriptor {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseVehicleDescriptor();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.id = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.label = reader.string();
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
+
+            message.licensePlate = reader.string();
+            continue;
+          }
+          case 4: {
+            if (tag !== 32) {
+              break;
+            }
+
+            message.wheelchairAccessible = reader.int32() as any;
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        const buf = reader.skip(tag & 7);
+
+        const list = message._unknownFields![tag];
+
+        if (list === undefined) {
+          message._unknownFields![tag] = [buf];
+        } else {
+          list.push(buf);
+        }
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  create<I extends Exact<DeepPartial<VehicleDescriptor>, I>>(base?: I): VehicleDescriptor {
+    return VehicleDescriptor.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<VehicleDescriptor>, I>>(object: I): VehicleDescriptor {
+    const message = createBaseVehicleDescriptor();
+    message.id = object.id ?? "";
+    message.label = object.label ?? "";
+    message.licensePlate = object.licensePlate ?? "";
+    message.wheelchairAccessible = object.wheelchairAccessible ?? 0;
+    return message;
+  },
+};
+
+function createBaseEntitySelector(): EntitySelector {
+  return { agencyId: "", routeId: "", routeType: 0, trip: undefined, stopId: "", directionId: 0, _unknownFields: {} };
+}
+
+export const EntitySelector: MessageFns<EntitySelector> = {
+  encode(message: EntitySelector, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.agencyId !== undefined && message.agencyId !== "") {
+      writer.uint32(10).string(message.agencyId);
+    }
+    if (message.routeId !== undefined && message.routeId !== "") {
+      writer.uint32(18).string(message.routeId);
+    }
+    if (message.routeType !== undefined && message.routeType !== 0) {
+      writer.uint32(24).int32(message.routeType);
+    }
+    if (message.trip !== undefined) {
+      TripDescriptor.encode(message.trip, writer.uint32(34).fork()).join();
+    }
+    if (message.stopId !== undefined && message.stopId !== "") {
+      writer.uint32(42).string(message.stopId);
+    }
+    if (message.directionId !== undefined && message.directionId !== 0) {
+      writer.uint32(48).uint32(message.directionId);
+    }
+    if (message._unknownFields !== undefined) {
+      for (const [key, values] of globalThis.Object.entries(message._unknownFields)) {
+        const tag = parseInt(key, 10);
+        for (const value of values) {
+          writer.uint32(tag).raw(value);
+        }
+      }
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): EntitySelector {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseEntitySelector();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.agencyId = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.routeId = reader.string();
+            continue;
+          }
+          case 3: {
+            if (tag !== 24) {
+              break;
+            }
+
+            message.routeType = reader.int32();
+            continue;
+          }
+          case 4: {
+            if (tag !== 34) {
+              break;
+            }
+
+            message.trip = TripDescriptor.decode(reader, reader.uint32());
+            continue;
+          }
+          case 5: {
+            if (tag !== 42) {
+              break;
+            }
+
+            message.stopId = reader.string();
+            continue;
+          }
+          case 6: {
+            if (tag !== 48) {
+              break;
+            }
+
+            message.directionId = reader.uint32();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        const buf = reader.skip(tag & 7);
+
+        const list = message._unknownFields![tag];
+
+        if (list === undefined) {
+          message._unknownFields![tag] = [buf];
+        } else {
+          list.push(buf);
+        }
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  create<I extends Exact<DeepPartial<EntitySelector>, I>>(base?: I): EntitySelector {
+    return EntitySelector.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<EntitySelector>, I>>(object: I): EntitySelector {
+    const message = createBaseEntitySelector();
+    message.agencyId = object.agencyId ?? "";
+    message.routeId = object.routeId ?? "";
+    message.routeType = object.routeType ?? 0;
+    message.trip = (object.trip !== undefined && object.trip !== null)
+      ? TripDescriptor.fromPartial(object.trip)
+      : undefined;
+    message.stopId = object.stopId ?? "";
+    message.directionId = object.directionId ?? 0;
+    return message;
+  },
+};
+
+function createBaseTranslatedString(): TranslatedString {
+  return { translation: [], _unknownFields: {} };
+}
+
+export const TranslatedString: MessageFns<TranslatedString> = {
+  encode(message: TranslatedString, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    for (const v of message.translation) {
+      TranslatedString_Translation.encode(v!, writer.uint32(10).fork()).join();
+    }
+    if (message._unknownFields !== undefined) {
+      for (const [key, values] of globalThis.Object.entries(message._unknownFields)) {
+        const tag = parseInt(key, 10);
+        for (const value of values) {
+          writer.uint32(tag).raw(value);
+        }
+      }
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): TranslatedString {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseTranslatedString();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.translation.push(TranslatedString_Translation.decode(reader, reader.uint32()));
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        const buf = reader.skip(tag & 7);
+
+        const list = message._unknownFields![tag];
+
+        if (list === undefined) {
+          message._unknownFields![tag] = [buf];
+        } else {
+          list.push(buf);
+        }
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  create<I extends Exact<DeepPartial<TranslatedString>, I>>(base?: I): TranslatedString {
+    return TranslatedString.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<TranslatedString>, I>>(object: I): TranslatedString {
+    const message = createBaseTranslatedString();
+    message.translation = object.translation?.map((e) => TranslatedString_Translation.fromPartial(e)) || [];
+    return message;
+  },
+};
+
+function createBaseTranslatedString_Translation(): TranslatedString_Translation {
+  return { text: "", language: "", _unknownFields: {} };
+}
+
+export const TranslatedString_Translation: MessageFns<TranslatedString_Translation> = {
+  encode(message: TranslatedString_Translation, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.text !== undefined) {
+      writer.uint32(10).string(message.text);
+    }
+    if (message.language !== undefined && message.language !== "") {
+      writer.uint32(18).string(message.language);
+    }
+    if (message._unknownFields !== undefined) {
+      for (const [key, values] of globalThis.Object.entries(message._unknownFields)) {
+        const tag = parseInt(key, 10);
+        for (const value of values) {
+          writer.uint32(tag).raw(value);
+        }
+      }
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): TranslatedString_Translation {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseTranslatedString_Translation();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.text = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.language = reader.string();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        const buf = reader.skip(tag & 7);
+
+        const list = message._unknownFields![tag];
+
+        if (list === undefined) {
+          message._unknownFields![tag] = [buf];
+        } else {
+          list.push(buf);
+        }
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  create<I extends Exact<DeepPartial<TranslatedString_Translation>, I>>(base?: I): TranslatedString_Translation {
+    return TranslatedString_Translation.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<TranslatedString_Translation>, I>>(object: I): TranslatedString_Translation {
+    const message = createBaseTranslatedString_Translation();
+    message.text = object.text ?? "";
+    message.language = object.language ?? "";
+    return message;
+  },
+};
+
+function createBaseTranslatedImage(): TranslatedImage {
+  return { localizedImage: [], _unknownFields: {} };
+}
+
+export const TranslatedImage: MessageFns<TranslatedImage> = {
+  encode(message: TranslatedImage, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    for (const v of message.localizedImage) {
+      TranslatedImage_LocalizedImage.encode(v!, writer.uint32(10).fork()).join();
+    }
+    if (message._unknownFields !== undefined) {
+      for (const [key, values] of globalThis.Object.entries(message._unknownFields)) {
+        const tag = parseInt(key, 10);
+        for (const value of values) {
+          writer.uint32(tag).raw(value);
+        }
+      }
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): TranslatedImage {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseTranslatedImage();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.localizedImage.push(TranslatedImage_LocalizedImage.decode(reader, reader.uint32()));
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        const buf = reader.skip(tag & 7);
+
+        const list = message._unknownFields![tag];
+
+        if (list === undefined) {
+          message._unknownFields![tag] = [buf];
+        } else {
+          list.push(buf);
+        }
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  create<I extends Exact<DeepPartial<TranslatedImage>, I>>(base?: I): TranslatedImage {
+    return TranslatedImage.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<TranslatedImage>, I>>(object: I): TranslatedImage {
+    const message = createBaseTranslatedImage();
+    message.localizedImage = object.localizedImage?.map((e) => TranslatedImage_LocalizedImage.fromPartial(e)) || [];
+    return message;
+  },
+};
+
+function createBaseTranslatedImage_LocalizedImage(): TranslatedImage_LocalizedImage {
+  return { url: "", mediaType: "", language: "", _unknownFields: {} };
+}
+
+export const TranslatedImage_LocalizedImage: MessageFns<TranslatedImage_LocalizedImage> = {
+  encode(message: TranslatedImage_LocalizedImage, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.url !== undefined) {
+      writer.uint32(10).string(message.url);
+    }
+    if (message.mediaType !== undefined) {
+      writer.uint32(18).string(message.mediaType);
+    }
+    if (message.language !== undefined && message.language !== "") {
+      writer.uint32(26).string(message.language);
+    }
+    if (message._unknownFields !== undefined) {
+      for (const [key, values] of globalThis.Object.entries(message._unknownFields)) {
+        const tag = parseInt(key, 10);
+        for (const value of values) {
+          writer.uint32(tag).raw(value);
+        }
+      }
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): TranslatedImage_LocalizedImage {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseTranslatedImage_LocalizedImage();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.url = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.mediaType = reader.string();
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
+
+            message.language = reader.string();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        const buf = reader.skip(tag & 7);
+
+        const list = message._unknownFields![tag];
+
+        if (list === undefined) {
+          message._unknownFields![tag] = [buf];
+        } else {
+          list.push(buf);
+        }
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  create<I extends Exact<DeepPartial<TranslatedImage_LocalizedImage>, I>>(base?: I): TranslatedImage_LocalizedImage {
+    return TranslatedImage_LocalizedImage.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<TranslatedImage_LocalizedImage>, I>>(
+    object: I,
+  ): TranslatedImage_LocalizedImage {
+    const message = createBaseTranslatedImage_LocalizedImage();
+    message.url = object.url ?? "";
+    message.mediaType = object.mediaType ?? "";
+    message.language = object.language ?? "";
+    return message;
+  },
+};
+
+function createBaseShape(): Shape {
+  return { shapeId: "", encodedPolyline: "", _unknownFields: {} };
+}
+
+export const Shape: MessageFns<Shape> = {
+  encode(message: Shape, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.shapeId !== undefined && message.shapeId !== "") {
+      writer.uint32(10).string(message.shapeId);
+    }
+    if (message.encodedPolyline !== undefined && message.encodedPolyline !== "") {
+      writer.uint32(18).string(message.encodedPolyline);
+    }
+    if (message._unknownFields !== undefined) {
+      for (const [key, values] of globalThis.Object.entries(message._unknownFields)) {
+        const tag = parseInt(key, 10);
+        for (const value of values) {
+          writer.uint32(tag).raw(value);
+        }
+      }
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): Shape {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseShape();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.shapeId = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.encodedPolyline = reader.string();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        const buf = reader.skip(tag & 7);
+
+        const list = message._unknownFields![tag];
+
+        if (list === undefined) {
+          message._unknownFields![tag] = [buf];
+        } else {
+          list.push(buf);
+        }
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  create<I extends Exact<DeepPartial<Shape>, I>>(base?: I): Shape {
+    return Shape.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<Shape>, I>>(object: I): Shape {
+    const message = createBaseShape();
+    message.shapeId = object.shapeId ?? "";
+    message.encodedPolyline = object.encodedPolyline ?? "";
+    return message;
+  },
+};
+
+function createBaseStop(): Stop {
+  return {
+    stopId: "",
+    stopCode: undefined,
+    stopName: undefined,
+    ttsStopName: undefined,
+    stopDesc: undefined,
+    stopLat: 0,
+    stopLon: 0,
+    zoneId: "",
+    stopUrl: undefined,
+    parentStation: "",
+    stopTimezone: "",
+    wheelchairBoarding: 0,
+    levelId: "",
+    platformCode: undefined,
+    _unknownFields: {},
+  };
+}
+
+export const Stop: MessageFns<Stop> = {
+  encode(message: Stop, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.stopId !== undefined && message.stopId !== "") {
+      writer.uint32(10).string(message.stopId);
+    }
+    if (message.stopCode !== undefined) {
+      TranslatedString.encode(message.stopCode, writer.uint32(18).fork()).join();
+    }
+    if (message.stopName !== undefined) {
+      TranslatedString.encode(message.stopName, writer.uint32(26).fork()).join();
+    }
+    if (message.ttsStopName !== undefined) {
+      TranslatedString.encode(message.ttsStopName, writer.uint32(34).fork()).join();
+    }
+    if (message.stopDesc !== undefined) {
+      TranslatedString.encode(message.stopDesc, writer.uint32(42).fork()).join();
+    }
+    if (message.stopLat !== undefined && message.stopLat !== 0) {
+      writer.uint32(53).float(message.stopLat);
+    }
+    if (message.stopLon !== undefined && message.stopLon !== 0) {
+      writer.uint32(61).float(message.stopLon);
+    }
+    if (message.zoneId !== undefined && message.zoneId !== "") {
+      writer.uint32(66).string(message.zoneId);
+    }
+    if (message.stopUrl !== undefined) {
+      TranslatedString.encode(message.stopUrl, writer.uint32(74).fork()).join();
+    }
+    if (message.parentStation !== undefined && message.parentStation !== "") {
+      writer.uint32(90).string(message.parentStation);
+    }
+    if (message.stopTimezone !== undefined && message.stopTimezone !== "") {
+      writer.uint32(98).string(message.stopTimezone);
+    }
+    if (message.wheelchairBoarding !== undefined && message.wheelchairBoarding !== 0) {
+      writer.uint32(104).int32(message.wheelchairBoarding);
+    }
+    if (message.levelId !== undefined && message.levelId !== "") {
+      writer.uint32(114).string(message.levelId);
+    }
+    if (message.platformCode !== undefined) {
+      TranslatedString.encode(message.platformCode, writer.uint32(122).fork()).join();
+    }
+    if (message._unknownFields !== undefined) {
+      for (const [key, values] of globalThis.Object.entries(message._unknownFields)) {
+        const tag = parseInt(key, 10);
+        for (const value of values) {
+          writer.uint32(tag).raw(value);
+        }
+      }
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): Stop {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseStop();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.stopId = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.stopCode = TranslatedString.decode(reader, reader.uint32());
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
+
+            message.stopName = TranslatedString.decode(reader, reader.uint32());
+            continue;
+          }
+          case 4: {
+            if (tag !== 34) {
+              break;
+            }
+
+            message.ttsStopName = TranslatedString.decode(reader, reader.uint32());
+            continue;
+          }
+          case 5: {
+            if (tag !== 42) {
+              break;
+            }
+
+            message.stopDesc = TranslatedString.decode(reader, reader.uint32());
+            continue;
+          }
+          case 6: {
+            if (tag !== 53) {
+              break;
+            }
+
+            message.stopLat = reader.float();
+            continue;
+          }
+          case 7: {
+            if (tag !== 61) {
+              break;
+            }
+
+            message.stopLon = reader.float();
+            continue;
+          }
+          case 8: {
+            if (tag !== 66) {
+              break;
+            }
+
+            message.zoneId = reader.string();
+            continue;
+          }
+          case 9: {
+            if (tag !== 74) {
+              break;
+            }
+
+            message.stopUrl = TranslatedString.decode(reader, reader.uint32());
+            continue;
+          }
+          case 11: {
+            if (tag !== 90) {
+              break;
+            }
+
+            message.parentStation = reader.string();
+            continue;
+          }
+          case 12: {
+            if (tag !== 98) {
+              break;
+            }
+
+            message.stopTimezone = reader.string();
+            continue;
+          }
+          case 13: {
+            if (tag !== 104) {
+              break;
+            }
+
+            message.wheelchairBoarding = reader.int32() as any;
+            continue;
+          }
+          case 14: {
+            if (tag !== 114) {
+              break;
+            }
+
+            message.levelId = reader.string();
+            continue;
+          }
+          case 15: {
+            if (tag !== 122) {
+              break;
+            }
+
+            message.platformCode = TranslatedString.decode(reader, reader.uint32());
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        const buf = reader.skip(tag & 7);
+
+        const list = message._unknownFields![tag];
+
+        if (list === undefined) {
+          message._unknownFields![tag] = [buf];
+        } else {
+          list.push(buf);
+        }
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  create<I extends Exact<DeepPartial<Stop>, I>>(base?: I): Stop {
+    return Stop.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<Stop>, I>>(object: I): Stop {
+    const message = createBaseStop();
+    message.stopId = object.stopId ?? "";
+    message.stopCode = (object.stopCode !== undefined && object.stopCode !== null)
+      ? TranslatedString.fromPartial(object.stopCode)
+      : undefined;
+    message.stopName = (object.stopName !== undefined && object.stopName !== null)
+      ? TranslatedString.fromPartial(object.stopName)
+      : undefined;
+    message.ttsStopName = (object.ttsStopName !== undefined && object.ttsStopName !== null)
+      ? TranslatedString.fromPartial(object.ttsStopName)
+      : undefined;
+    message.stopDesc = (object.stopDesc !== undefined && object.stopDesc !== null)
+      ? TranslatedString.fromPartial(object.stopDesc)
+      : undefined;
+    message.stopLat = object.stopLat ?? 0;
+    message.stopLon = object.stopLon ?? 0;
+    message.zoneId = object.zoneId ?? "";
+    message.stopUrl = (object.stopUrl !== undefined && object.stopUrl !== null)
+      ? TranslatedString.fromPartial(object.stopUrl)
+      : undefined;
+    message.parentStation = object.parentStation ?? "";
+    message.stopTimezone = object.stopTimezone ?? "";
+    message.wheelchairBoarding = object.wheelchairBoarding ?? 0;
+    message.levelId = object.levelId ?? "";
+    message.platformCode = (object.platformCode !== undefined && object.platformCode !== null)
+      ? TranslatedString.fromPartial(object.platformCode)
+      : undefined;
+    return message;
+  },
+};
+
+function createBaseTripModifications(): TripModifications {
+  return { selectedTrips: [], startTimes: [], serviceDates: [], modifications: [], _unknownFields: {} };
+}
+
+export const TripModifications: MessageFns<TripModifications> = {
+  encode(message: TripModifications, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    for (const v of message.selectedTrips) {
+      TripModifications_SelectedTrips.encode(v!, writer.uint32(10).fork()).join();
+    }
+    for (const v of message.startTimes) {
+      writer.uint32(18).string(v!);
+    }
+    for (const v of message.serviceDates) {
+      writer.uint32(26).string(v!);
+    }
+    for (const v of message.modifications) {
+      TripModifications_Modification.encode(v!, writer.uint32(34).fork()).join();
+    }
+    if (message._unknownFields !== undefined) {
+      for (const [key, values] of globalThis.Object.entries(message._unknownFields)) {
+        const tag = parseInt(key, 10);
+        for (const value of values) {
+          writer.uint32(tag).raw(value);
+        }
+      }
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): TripModifications {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseTripModifications();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.selectedTrips.push(TripModifications_SelectedTrips.decode(reader, reader.uint32()));
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.startTimes.push(reader.string());
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
+
+            message.serviceDates.push(reader.string());
+            continue;
+          }
+          case 4: {
+            if (tag !== 34) {
+              break;
+            }
+
+            message.modifications.push(TripModifications_Modification.decode(reader, reader.uint32()));
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        const buf = reader.skip(tag & 7);
+
+        const list = message._unknownFields![tag];
+
+        if (list === undefined) {
+          message._unknownFields![tag] = [buf];
+        } else {
+          list.push(buf);
+        }
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  create<I extends Exact<DeepPartial<TripModifications>, I>>(base?: I): TripModifications {
+    return TripModifications.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<TripModifications>, I>>(object: I): TripModifications {
+    const message = createBaseTripModifications();
+    message.selectedTrips = object.selectedTrips?.map((e) => TripModifications_SelectedTrips.fromPartial(e)) || [];
+    message.startTimes = object.startTimes?.map((e) => e) || [];
+    message.serviceDates = object.serviceDates?.map((e) => e) || [];
+    message.modifications = object.modifications?.map((e) => TripModifications_Modification.fromPartial(e)) || [];
+    return message;
+  },
+};
+
+function createBaseTripModifications_Modification(): TripModifications_Modification {
+  return {
+    startStopSelector: undefined,
+    endStopSelector: undefined,
+    propagatedModificationDelay: 0,
+    replacementStops: [],
+    serviceAlertId: "",
+    lastModifiedTime: 0,
+    _unknownFields: {},
+  };
+}
+
+export const TripModifications_Modification: MessageFns<TripModifications_Modification> = {
+  encode(message: TripModifications_Modification, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.startStopSelector !== undefined) {
+      StopSelector.encode(message.startStopSelector, writer.uint32(10).fork()).join();
+    }
+    if (message.endStopSelector !== undefined) {
+      StopSelector.encode(message.endStopSelector, writer.uint32(18).fork()).join();
+    }
+    if (message.propagatedModificationDelay !== undefined && message.propagatedModificationDelay !== 0) {
+      writer.uint32(24).int32(message.propagatedModificationDelay);
+    }
+    for (const v of message.replacementStops) {
+      ReplacementStop.encode(v!, writer.uint32(34).fork()).join();
+    }
+    if (message.serviceAlertId !== undefined && message.serviceAlertId !== "") {
+      writer.uint32(42).string(message.serviceAlertId);
+    }
+    if (message.lastModifiedTime !== undefined && message.lastModifiedTime !== 0) {
+      writer.uint32(48).uint64(message.lastModifiedTime);
+    }
+    if (message._unknownFields !== undefined) {
+      for (const [key, values] of globalThis.Object.entries(message._unknownFields)) {
+        const tag = parseInt(key, 10);
+        for (const value of values) {
+          writer.uint32(tag).raw(value);
+        }
+      }
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): TripModifications_Modification {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseTripModifications_Modification();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.startStopSelector = StopSelector.decode(reader, reader.uint32());
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.endStopSelector = StopSelector.decode(reader, reader.uint32());
+            continue;
+          }
+          case 3: {
+            if (tag !== 24) {
+              break;
+            }
+
+            message.propagatedModificationDelay = reader.int32();
+            continue;
+          }
+          case 4: {
+            if (tag !== 34) {
+              break;
+            }
+
+            message.replacementStops.push(ReplacementStop.decode(reader, reader.uint32()));
+            continue;
+          }
+          case 5: {
+            if (tag !== 42) {
+              break;
+            }
+
+            message.serviceAlertId = reader.string();
+            continue;
+          }
+          case 6: {
+            if (tag !== 48) {
+              break;
+            }
+
+            message.lastModifiedTime = longToNumber(reader.uint64());
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        const buf = reader.skip(tag & 7);
+
+        const list = message._unknownFields![tag];
+
+        if (list === undefined) {
+          message._unknownFields![tag] = [buf];
+        } else {
+          list.push(buf);
+        }
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  create<I extends Exact<DeepPartial<TripModifications_Modification>, I>>(base?: I): TripModifications_Modification {
+    return TripModifications_Modification.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<TripModifications_Modification>, I>>(
+    object: I,
+  ): TripModifications_Modification {
+    const message = createBaseTripModifications_Modification();
+    message.startStopSelector = (object.startStopSelector !== undefined && object.startStopSelector !== null)
+      ? StopSelector.fromPartial(object.startStopSelector)
+      : undefined;
+    message.endStopSelector = (object.endStopSelector !== undefined && object.endStopSelector !== null)
+      ? StopSelector.fromPartial(object.endStopSelector)
+      : undefined;
+    message.propagatedModificationDelay = object.propagatedModificationDelay ?? 0;
+    message.replacementStops = object.replacementStops?.map((e) => ReplacementStop.fromPartial(e)) || [];
+    message.serviceAlertId = object.serviceAlertId ?? "";
+    message.lastModifiedTime = object.lastModifiedTime ?? 0;
+    return message;
+  },
+};
+
+function createBaseTripModifications_SelectedTrips(): TripModifications_SelectedTrips {
+  return { tripIds: [], shapeId: "", _unknownFields: {} };
+}
+
+export const TripModifications_SelectedTrips: MessageFns<TripModifications_SelectedTrips> = {
+  encode(message: TripModifications_SelectedTrips, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    for (const v of message.tripIds) {
+      writer.uint32(10).string(v!);
+    }
+    if (message.shapeId !== undefined && message.shapeId !== "") {
+      writer.uint32(18).string(message.shapeId);
+    }
+    if (message._unknownFields !== undefined) {
+      for (const [key, values] of globalThis.Object.entries(message._unknownFields)) {
+        const tag = parseInt(key, 10);
+        for (const value of values) {
+          writer.uint32(tag).raw(value);
+        }
+      }
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): TripModifications_SelectedTrips {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseTripModifications_SelectedTrips();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            message.tripIds.push(reader.string());
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.shapeId = reader.string();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        const buf = reader.skip(tag & 7);
+
+        const list = message._unknownFields![tag];
+
+        if (list === undefined) {
+          message._unknownFields![tag] = [buf];
+        } else {
+          list.push(buf);
+        }
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  create<I extends Exact<DeepPartial<TripModifications_SelectedTrips>, I>>(base?: I): TripModifications_SelectedTrips {
+    return TripModifications_SelectedTrips.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<TripModifications_SelectedTrips>, I>>(
+    object: I,
+  ): TripModifications_SelectedTrips {
+    const message = createBaseTripModifications_SelectedTrips();
+    message.tripIds = object.tripIds?.map((e) => e) || [];
+    message.shapeId = object.shapeId ?? "";
+    return message;
+  },
+};
+
+function createBaseStopSelector(): StopSelector {
+  return { stopSequence: 0, stopId: "", _unknownFields: {} };
+}
+
+export const StopSelector: MessageFns<StopSelector> = {
+  encode(message: StopSelector, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.stopSequence !== undefined && message.stopSequence !== 0) {
+      writer.uint32(8).uint32(message.stopSequence);
+    }
+    if (message.stopId !== undefined && message.stopId !== "") {
+      writer.uint32(18).string(message.stopId);
+    }
+    if (message._unknownFields !== undefined) {
+      for (const [key, values] of globalThis.Object.entries(message._unknownFields)) {
+        const tag = parseInt(key, 10);
+        for (const value of values) {
+          writer.uint32(tag).raw(value);
+        }
+      }
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): StopSelector {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseStopSelector();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 8) {
+              break;
+            }
+
+            message.stopSequence = reader.uint32();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.stopId = reader.string();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        const buf = reader.skip(tag & 7);
+
+        const list = message._unknownFields![tag];
+
+        if (list === undefined) {
+          message._unknownFields![tag] = [buf];
+        } else {
+          list.push(buf);
+        }
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  create<I extends Exact<DeepPartial<StopSelector>, I>>(base?: I): StopSelector {
+    return StopSelector.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<StopSelector>, I>>(object: I): StopSelector {
+    const message = createBaseStopSelector();
+    message.stopSequence = object.stopSequence ?? 0;
+    message.stopId = object.stopId ?? "";
+    return message;
+  },
+};
+
+function createBaseReplacementStop(): ReplacementStop {
+  return { travelTimeToStop: 0, stopId: "", _unknownFields: {} };
+}
+
+export const ReplacementStop: MessageFns<ReplacementStop> = {
+  encode(message: ReplacementStop, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.travelTimeToStop !== undefined && message.travelTimeToStop !== 0) {
+      writer.uint32(8).int32(message.travelTimeToStop);
+    }
+    if (message.stopId !== undefined && message.stopId !== "") {
+      writer.uint32(18).string(message.stopId);
+    }
+    if (message._unknownFields !== undefined) {
+      for (const [key, values] of globalThis.Object.entries(message._unknownFields)) {
+        const tag = parseInt(key, 10);
+        for (const value of values) {
+          writer.uint32(tag).raw(value);
+        }
+      }
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): ReplacementStop {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseReplacementStop();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 8) {
+              break;
+            }
+
+            message.travelTimeToStop = reader.int32();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.stopId = reader.string();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        const buf = reader.skip(tag & 7);
+
+        const list = message._unknownFields![tag];
+
+        if (list === undefined) {
+          message._unknownFields![tag] = [buf];
+        } else {
+          list.push(buf);
+        }
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  create<I extends Exact<DeepPartial<ReplacementStop>, I>>(base?: I): ReplacementStop {
+    return ReplacementStop.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<ReplacementStop>, I>>(object: I): ReplacementStop {
+    const message = createBaseReplacementStop();
+    message.travelTimeToStop = object.travelTimeToStop ?? 0;
+    message.stopId = object.stopId ?? "";
+    return message;
+  },
+};
+
+type Builtin = Date | Function | Uint8Array | string | number | boolean | undefined;
+
+export type DeepPartial<T> = T extends Builtin ? T
+  : T extends globalThis.Array<infer U> ? globalThis.Array<DeepPartial<U>>
+  : T extends ReadonlyArray<infer U> ? ReadonlyArray<DeepPartial<U>>
+  : T extends {} ? { [K in keyof T]?: DeepPartial<T[K]> }
+  : Partial<T>;
+
+type KeysOfUnion<T> = T extends T ? keyof T : never;
+export type Exact<P, I> = P extends Builtin ? P
+  :
+    & P
+    & { [K in keyof P as Extract<K, keyof I>]: Exact<P[K], I[K & keyof I]> }
+    & { [K in Exclude<keyof I, KeysOfUnion<P>>]: never };
+
+function longToNumber(int64: { toString(): string }): number {
+  const num = globalThis.Number(int64.toString());
+  if (num > globalThis.Number.MAX_SAFE_INTEGER) {
+    throw new globalThis.Error("Value is larger than Number.MAX_SAFE_INTEGER");
+  }
+  if (num < globalThis.Number.MIN_SAFE_INTEGER) {
+    throw new globalThis.Error("Value is smaller than Number.MIN_SAFE_INTEGER");
+  }
+  return num;
+}
+
+export interface MessageFns<T> {
+  encode(message: T, writer?: BinaryWriter): BinaryWriter;
+  decode(input: BinaryReader | Uint8Array, length?: number): T;
+  create<I extends Exact<DeepPartial<T>, I>>(base?: I): T;
+  fromPartial<I extends Exact<DeepPartial<T>, I>>(object: I): T;
 }
