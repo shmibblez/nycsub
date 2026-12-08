@@ -152,6 +152,7 @@ CREATE TABLE IF NOT EXISTS stops (
 
 ## hourly
 - contains per-hour data for each line
+- capped at 5 years
 ### schema
 ```sql
 - hourly rows (capped at 5 years of historical data)
