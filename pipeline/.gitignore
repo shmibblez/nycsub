@@ -1,0 +1,6 @@
+# py
+/.venv
+
+# data
+/raw/
+/processed/
