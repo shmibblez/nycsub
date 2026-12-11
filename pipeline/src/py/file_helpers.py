@@ -4,8 +4,8 @@ import urllib.request
 from pathlib import Path
 
 
-def download_and_extract_subway_data_nyc_csv(YYYY: str, MM: str, DD: str) -> Path:
-    dest_dir = Path(__file__).resolve().parent.parent / "raw" / "subway_data_nyc"
+async def download_and_extract_subway_data_nyc_csv(YYYY: str, MM: str, DD: str):
+    dest_dir = Path(__file__).resolve().parent.parent / "raw"
     trips_file = dest_dir / f"subwaydatanyc_{YYYY}-{MM}-{DD}_trips.csv"
     # if already downloaded skip
     if trips_file.exists():
@@ -24,10 +24,3 @@ def download_and_extract_subway_data_nyc_csv(YYYY: str, MM: str, DD: str) -> Pat
 
     with tarfile.open(fileobj=tar_bytes, mode="r:xz") as tf:
         tf.extractall(dest_dir)
-
-    return dest_dir
-
-
-if __name__ == "__main__":
-    out = download_and_extract_subway_data_nyc_csv("2026", "12", "01")
-    print("Extracted to:", out)
