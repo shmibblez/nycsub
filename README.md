@@ -85,7 +85,7 @@ duplicated in trip and vehicle entities
   - `track`: Track the train used at the stop. The concept of "track" is a NYC subway specific extension to the GTFS realtime specification. In stations with many platforms (e.g. express and local platforms) the track tells which platform the train stopped at.
   - `arrival_time`: Arrival time at the stop. Empty at the first stop.
   - `departure_time`: Departure time from the stop. Empty at the last stop.
-  - `last_observed`: 	Last time the stop appeared in the feed for this trip.
+  - `last_observed`: Last time the stop appeared in the feed for this trip.
   - `marked_past`: Time the stop disappeared from the feed, i.e. the train passed it: the first feed update after last_observed that didn't include the stop. This is usually a few seconds after last_observed.
 
 </details>
