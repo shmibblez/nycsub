@@ -2,10 +2,6 @@
 
 Metrics for nyc subway
 
-<details>
-
-<summary><h1>datasets</h1></summary>
-
 # app idea rewrite
 _was making this wayy too complicated before, now idea is:_
 - only metric used for v1 is headway
@@ -27,6 +23,10 @@ _was making this wayy too complicated before, now idea is:_
     - min headway
 - can also determine metrics for baseline on a 5-year dataset
   - metrics like min headway per stop, max, average
+
+<details>
+
+<summary><h1>datasets</h1></summary>
 
 # Data
 - real-time data is used to populate all stops in a day, this data is then stored for 3 days
