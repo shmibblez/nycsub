@@ -6,6 +6,28 @@ Metrics for nyc subway
 
 <summary><h1>datasets</h1></summary>
 
+# app idea rewrite
+_was making this wayy too complicated before, now idea is:_
+- only metric used for v1 is headway
+- create dashboard that shows metrics for lines for last week, last month, last quarter
+- top selection for line, one all lines page also
+- all lines
+  - least reliable line based on headway
+- single line
+  - worst headway interval
+  - stops with highest headway variance
+  - stop vs headway graph
+  - statistical indicators:
+    - average
+    - median (p50)
+    - p90
+    - standard dev
+    - cv (coefficient of variation, good for reliability)
+    - max headway
+    - min headway
+- can also determine metrics for baseline on a 5-year dataset
+  - metrics like min headway per stop, max, average
+
 # Data
 - real-time data is used to populate all stops in a day, this data is then stored for 3 days
   - most of the rows will be estimates, some will be accurate
