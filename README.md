@@ -24,6 +24,40 @@ _was making this wayy too complicated before, now idea is:_
 - can also determine metrics for baseline on a 5-year dataset
   - metrics like min headway per stop, max, average
 
+## tables
+- 2449 unique line/stop/direction combos on 27 Nov 2026 (Friday)
+  - using as 2449 worst case per day
+- headway stats will store 2449 * 24 * 26 * 2
+### `headway_stats'
+- approx size:
+  - 1500 entries per timeperiod
+```sql
+CREATE TYPE day_type AS ENUM ('weekday', 'saturday', 'sunday')
+
+CREATE TABLE IF NOT EXISTS headway_stats {
+  stop_id VARCHAR -- name of stop
+  route_id VARCHAR -- line name
+  direction_id VARCHAR
+  day_type day_type
+  time_period VARCHAR -- time period for metric
+  /*
+  time period follows formats:
+  week:     [YYYY]-W[WW]    ex: 2026-W48
+  month:    [YYYY]-[MM]     ex: 2026-09
+  quarter:  [YYYY]-Q[Q]     ex: 2026-Q4
+  year:     [YYYY]          ex: 2026
+  */
+  hour SMALLINT -- hour of day
+  sample_count INTEGER -- num observations used
+  mean DOUBLE PRECISION -- average headway
+  p50 DOUBLE PRECISION -- median headway
+  p90 DOUBLE PRECISION -- 90th percentile headway
+  stddev DOUBLE PRECISION -- headway standard deviation
+  cv DOUBLE PRECISION -- headway coefficient of variation
+  threshold_exceedance INTEGER -- number of rides exceeding threshold
+}
+```
+
 <details>
 
 <summary><h1>datasets</h1></summary>
